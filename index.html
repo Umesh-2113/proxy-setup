@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Click Proxy Setup | Web SSH Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <style>
+        :root {
+            --bg-dark: #0f0f14;
+            --bg-card: #16161d;
+            --bg-input: #1e1e28;
+            --accent: #7c3aed;
+            --success: #22c55e;
+            --text: #e4e4e7;
+            --text-muted: #71717a;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 58, 237, 0.15), transparent);
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; margin-bottom: 3rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--accent);
+            padding: 0.35rem 0.85rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+        .features { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+        .feature { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+        .step { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--bg-card); border-radius: 0.5rem; border: 1px solid var(--border); font-size: 0.9rem; }
+        .steps { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .step-num { background: var(--accent); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; }
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+        .card { background: var(--bg-card); border-radius: 1rem; border: 1px solid var(--border); overflow: hidden; }
+        .card-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 1rem; }
+        .form-body { padding: 1.5rem; }
+        .quick-paste { margin-bottom: 1.5rem; }
+        .quick-paste label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .quick-paste input, .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .divider span { font-size: 0.8rem; color: var(--text-muted); }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+        .form-group input { padding: 0.85rem 1rem; font-size: 1rem; }
+        .form-group input:focus { outline: none; border-color: var(--accent); }
+        .btn-connect {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            margin-top: 0.5rem;
+        }
+        .btn-connect:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3); }
+        .btn-connect:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .terminal { min-height: 400px; display: flex; flex-direction: column; }
+        .terminal-header {
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .terminal-dots { display: flex; gap: 6px; }
+        .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-dots span:nth-child(1) { background: #ef4444; }
+        .terminal-dots span:nth-child(2) { background: #eab308; }
+        .terminal-dots span:nth-child(3) { background: #22c55e; }
+        .terminal-body {
+            flex: 1;
+            padding: 12px;
+            min-height: 340px;
+            background: #0d0d0f;
+        }
+        .terminal-placeholder {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding: 1rem;
+        }
+        .info-box { margin-top: 2rem; padding: 1.5rem; background: rgba(124, 58, 237, 0.1); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 0.75rem; }
+        .info-box h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
+        .info-box ul { list-style: none; color: var(--text-muted); font-size: 0.9rem; }
+        .info-box li { padding: 0.25rem 0; }
+        .status { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+        .status.connected { color: var(--success); }
+        .status.error { color: #ef4444; }
+        .sessions { margin-bottom: 1.5rem; }
+        .sessions label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .session-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .session-row select {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .btn-small {
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .btn-small:hover { border-color: var(--accent); }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            max-width: 420px;
+            width: 90%;
+        }
+        .modal h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+        .modal-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .modal-tab {
+            padding: 0.5rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .modal-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .modal-panel { display: none; }
+        .modal-panel.active { display: block; }
+        .modal .form-group { margin-bottom: 1rem; }
+        .proxy-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid var(--success);
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Free Tool</span>
+            <h1>One-Click Proxy Setup</h1>
+            <p class="subtitle">1. IP, Username, Password dalo → 2. Connect → 3. Popup me Proxy User/Pass → 4. Auto OS + Script</p>
+            <div class="features">
+                <div class="feature"><span>🐧</span> Ubuntu</div>
+                <div class="feature"><span>🐧</span> Debian</div>
+                <div class="feature"><span>🐧</span> CentOS</div>
+                <div class="feature"><span>⚡</span> One-Click Connect</div>
+            </div>
+        </header>
+
+        <div class="steps">
+            <div class="step"><span class="step-num">1</span> Credentials</div>
+            <div class="step"><span class="step-num">2</span> Connect</div>
+            <div class="step"><span class="step-num">3</span> Run Commands</div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <div class="card-header">Server Credentials</div>
+                <div class="form-body">
+                    <div class="sessions">
+                        <label>📋 Saved Sessions (PuTTY style)</label>
+                        <div class="session-row">
+                            <select id="sessionSelect">
+                                <option value="">-- Select saved server --</option>
+                            </select>
+                            <button class="btn-small" id="loadBtn" title="Load & Connect">Load & Connect</button>
+                            <button class="btn-small" id="saveBtn" title="Save current">Save</button>
+                            <button class="btn-small" id="delBtn" title="Delete">Del</button>
+                        </div>
+                    </div>
+                    <div class="quick-paste">
+                        <label>IP:Username:Password paste karo</label>
+                        <input type="text" id="quickPaste" placeholder="192.168.1.1:root:yourpassword">
+                    </div>
+                    <div class="divider"><span>Or enter manually</span></div>
+                    <div class="form-group">
+                        <label>Server IP Address</label>
+                        <input type="text" id="serverIP" placeholder="Enter your VPS IP">
+                    </div>
+                    <div class="form-group">
+                        <label>SSH Username</label>
+                        <input type="text" id="sshUser" placeholder="root">
+                    </div>
+                    <div class="form-group">
+                        <label>SSH Password</label>
+                        <input type="password" id="sshPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn-connect" id="connectBtn">Connect to Linux</button>
+                    <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;">
+                        <button class="btn-small" id="sendPassBtn" title="Sudo ke liye password bhejo">Send Password</button>
+                        <button class="btn-small" id="setupProxyBtn" title="Full install (fresh server)">Full Install</button>
+                    </div>
+                    <p class="status" id="status"></p>
+                </div>
+            </div>
+
+            <div class="card terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dots"><span></span><span></span><span></span></div>
+                    <span>SSH Terminal</span>
+                    <span id="detectedOS" style="margin-left:auto;color:var(--accent);font-size:0.8rem;"></span>
+                </div>
+                <div class="terminal-body" id="terminalContainer">
+                    <div class="terminal-placeholder" id="placeholder">Enter credentials and click Connect. Real SSH terminal will appear here.</div>
+                    <div id="xterm" style="display:none; height:100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalOverlay" class="modal-overlay">
+            <div class="modal">
+                <h3>Proxy Username & Password (IP:3128 ke liye)</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Yeh credentials proxy use karte waqt lagenge. Select karo:</p>
+                <div class="modal-tabs">
+                    <div class="modal-tab active" data-tab="custom">Custom</div>
+                    <div class="modal-tab" data-tab="random">Random</div>
+                    <div class="modal-tab" data-tab="otp">OTP</div>
+                </div>
+                <div id="panelCustom" class="modal-panel active">
+                    <div class="form-group">
+                        <label>Proxy Username</label>
+                        <input type="text" id="proxyUser" placeholder="username">
+                    </div>
+                    <div class="form-group">
+                        <label>Proxy Password</label>
+                        <input type="text" id="proxyPass" placeholder="password">
+                    </div>
+                </div>
+                <div id="panelRandom" class="modal-panel">
+                    <button class="btn-small" id="genRandomBtn">Generate Random</button>
+                    <div class="form-group" style="margin-top:0.75rem;">
+                        <label>Generated:</label>
+                        <input type="text" id="randomResult" readonly placeholder="Click Generate">
+                    </div>
+                </div>
+                <div id="panelOTP" class="modal-panel">
+                    <button class="btn-small" id="genOTPBtn">Generate OTP</button>
+                    <div class="form-group" style="margin-top:0.75rem;">
+                        <label>OTP (6 digit) - Username: proxy, Password: OTP</label>
+                        <input type="text" id="otpResult" readonly placeholder="Click Generate">
+                    </div>
+                </div>
+                <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+                    <button class="btn-connect" id="modalOkBtn" style="flex:1;">OK - Connect</button>
+                    <button class="btn-small" id="modalCancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="proxyResultBox" class="info-box" style="display:none;">
+            <h3>✓ Proxy Ready</h3>
+            <div class="proxy-result" id="proxyResultText"></div>
+            <div style="margin-top:0.75rem;display:flex;gap:0.5rem;align-items:center;">
+                <input type="text" id="proxyFormatInput" readonly style="flex:1;padding:0.5rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:monospace;">
+                <button class="btn-small" id="copyProxyBtn">Copy</button>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>Flow</h3>
+            <ul>
+                <li>1. IP, Username, Password dalo → Connect click</li>
+                <li>2. Popup aayega: Custom / Random / OTP se proxy user:pass banao</li>
+                <li>3. OK → Auto connect → Auto OS select → Auto script (Ubuntu/Debian/CentOS)</li>
+                <li>4. Proxy = IP:3128 | Username | Password (popup wale)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <script>
+        const quickPaste = document.getElementById('quickPaste');
+        const serverIP = document.getElementById('serverIP');
+        const sshUser = document.getElementById('sshUser');
+        const sshPass = document.getElementById('sshPass');
+        const connectBtn = document.getElementById('connectBtn');
+        const statusEl = document.getElementById('status');
+        const placeholder = document.getElementById('placeholder');
+        const xtermDiv = document.getElementById('xterm');
+        const sessionSelect = document.getElementById('sessionSelect');
+        const loadBtn = document.getElementById('loadBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const delBtn = document.getElementById('delBtn');
+        const sendPassBtn = document.getElementById('sendPassBtn');
+        const setupProxyBtn = document.getElementById('setupProxyBtn');
+        const detectedOS = document.getElementById('detectedOS');
+
+        const SESSIONS_KEY = 'ssh_sessions';
+        function getSessions() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]');
+            } catch (e) { return []; }
+        }
+        function saveSessions(arr) {
+            localStorage.setItem(SESSIONS_KEY, JSON.stringify(arr));
+        }
+        function renderSessions() {
+            const sessions = getSessions();
+            sessionSelect.innerHTML = '<option value="">-- Select saved server --</option>';
+            sessions.forEach((s, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = s.name + ' (' + s.ip + ')';
+                sessionSelect.appendChild(opt);
+            });
+        }
+        loadBtn.onclick = () => {
+            const i = sessionSelect.value;
+            if (i === '') return;
+            const sessions = getSessions();
+            const s = sessions[parseInt(i)];
+            if (s) {
+                serverIP.value = s.ip; sshUser.value = s.user; sshPass.value = s.pass || '';
+                setStatus('Loaded: ' + s.name);
+                connect();
+            }
+        };
+        saveBtn.onclick = () => {
+            const ip = serverIP.value.trim();
+            const user = sshUser.value.trim();
+            if (!ip || !user) { setStatus('Enter IP & Username first', 'error'); return; }
+            const name = prompt('Session name?', 'Ubuntu Server') || 'Server';
+            const sessions = getSessions();
+            sessions.push({ name, ip, user, pass: sshPass.value });
+            saveSessions(sessions);
+            renderSessions();
+            setStatus('Saved: ' + name, 'connected');
+        };
+        delBtn.onclick = () => {
+            const i = sessionSelect.value;
+            if (i === '') { setStatus('Select session to delete', 'error'); return; }
+            const sessions = getSessions().filter((_, idx) => idx != i);
+            saveSessions(sessions);
+            renderSessions();
+            setStatus('Deleted');
+        };
+        renderSessions();
+
+        let proxyCreds = { user: '', pass: '' };
+        const modalOverlay = document.getElementById('modalOverlay');
+        const proxyUser = document.getElementById('proxyUser');
+        const proxyPass = document.getElementById('proxyPass');
+        const randomResult = document.getElementById('randomResult');
+        const otpResult = document.getElementById('otpResult');
+        const proxyResultBox = document.getElementById('proxyResultBox');
+        const proxyResultText = document.getElementById('proxyResultText');
+
+        document.querySelectorAll('.modal-tab').forEach(tab => {
+            tab.onclick = () => {
+                document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('panel' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1)).classList.add('active');
+            };
+        });
+        document.getElementById('genRandomBtn').onclick = () => {
+            const u = 'user' + Math.random().toString(36).slice(2, 8);
+            const p = Math.random().toString(36).slice(2, 12);
+            randomResult.value = u + ':' + p;
+            proxyUser.value = u;
+            proxyPass.value = p;
+        };
+        document.getElementById('genOTPBtn').onclick = () => {
+            const otp = String(Math.floor(100000 + Math.random() * 900000));
+            otpResult.value = otp;
+            proxyUser.value = 'proxy';
+            proxyPass.value = otp;
+        };
+        document.getElementById('modalCancelBtn').onclick = () => {
+            modalOverlay.classList.remove('show');
+            connectBtn.disabled = false;
+        };
+
+        let autoConnectTimer = null;
+        quickPaste.addEventListener('input', function() {
+            const v = this.value.trim();
+            if (v.includes(':') && v.split(':').length >= 3) {
+                const p = v.split(':');
+                serverIP.value = p[0].trim();
+                sshUser.value = p[1].trim();
+                sshPass.value = p.slice(2).join(':').trim();
+            }
+        });
+        [quickPaste, serverIP, sshUser, sshPass].forEach(el => {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && serverIP.value.trim() && sshUser.value.trim() && sshPass.value) showProxyPopup();
+            });
+        });
+
+        let term = null;
+        let fitAddon = null;
+        let activeWs = null;
+
+        function setStatus(msg, type = '') {
+            statusEl.textContent = msg;
+            statusEl.className = 'status ' + type;
+        }
+
+        function initTerminal() {
+            if (term) return;
+            placeholder.style.display = 'none';
+            xtermDiv.style.display = 'block';
+            xtermDiv.style.height = '320px';
+            term = new Terminal({
+                cursorBlink: true,
+                theme: { background: '#0d0d0f', foreground: '#e4e4e7' },
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: 14
+            });
+            fitAddon = new FitAddon.FitAddon();
+            term.loadAddon(fitAddon);
+            term.open(xtermDiv);
+            fitAddon.fit();
+        }
+
+        function connect(tryPort) {
+            const ip = serverIP.value.trim();
+            const user = sshUser.value.trim();
+            const pass = sshPass.value;
+            const currentPort = tryPort || 22;
+
+            if (!ip || !user || !pass) {
+                setStatus('❌ Fill IP, Username, Password', 'error');
+                return;
+            }
+
+            setStatus(currentPort === 22 ? 'Connecting (22)...' : 'Trying 3052...');
+            connectBtn.disabled = true;
+
+            const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const ws = new WebSocket(`${wsProto}//${location.host}`);
+            activeWs = ws;
+
+            ws.onopen = () => {
+                initTerminal();
+                term.clear();
+                if (!term._inputBound) {
+                    term._inputBound = true;
+                    term.onData((d) => {
+                        if (activeWs && activeWs.readyState === 1) activeWs.send(JSON.stringify({ type: 'input', data: d }));
+                    });
+                }
+                ws.send(JSON.stringify({ type: 'connect', ip, port: currentPort, username: user, password: pass }));
+            };
+
+            let osDetectDone = false;
+            let outputBuf = '';
+            let waitingForProxyReady = false;
+            let step5SentAt = 0;
+
+            function showProxyReady() {
+                if (!waitingForProxyReady) return;
+                waitingForProxyReady = false;
+                const ip = serverIP.value.trim();
+                proxyResultBox.style.display = 'block';
+                proxyResultText.innerHTML = `Proxy: <strong>${ip}:3128</strong><br>Username: <strong>${proxyCreds.user}</strong><br>Password: <strong>${proxyCreds.pass}</strong>`;
+                const fi = document.getElementById('proxyFormatInput');
+                if (fi) fi.value = `${ip}:3128:${proxyCreds.user}:${proxyCreds.pass}`;
+                setStatus('✓ Proxy ready');
+            }
+
+            ws.onmessage = (e) => {
+                const msg = JSON.parse(e.data);
+                if (msg.type === 'connected') {
+                    setStatus('✓ Connected (port ' + currentPort + ')', 'connected');
+                    connectBtn.textContent = 'Disconnect';
+                    connectBtn.disabled = false;
+                    if (fitAddon) fitAddon.fit();
+                    setTimeout(() => term.focus(), 100);
+                    osDetectDone = false;
+                    outputBuf = '';
+                    setTimeout(() => {
+                        sendToTerminal('cat /etc/os-release 2>/dev/null || cat /etc/redhat-release 2>/dev/null\n');
+                    }, 1500);
+                    setTimeout(() => { runAutoScript(); }, 4000);
+                } else if (msg.type === 'data') {
+                    outputBuf += msg.data;
+                    if (waitingForProxyReady && (Date.now() - step5SentAt > 5000)) {
+                        const s = outputBuf;
+                        if (s.includes('~#') || s.includes(']# ') || (s.includes('squid') && (s.includes('reload') || s.includes('Reload')))) {
+                            showProxyReady();
+                        }
+                    }
+                    if (!osDetectDone && outputBuf.length > 50) {
+                        const s = outputBuf.toLowerCase();
+                        if (s.includes('ubuntu')) { detectedOS.textContent = '🐧 Ubuntu'; osDetectDone = true; }
+                        else if (s.includes('debian')) { detectedOS.textContent = '🐧 Debian'; osDetectDone = true; }
+                        else if (s.includes('centos') || s.includes('rocky') || s.includes('almalinux') || s.includes('rhel')) { detectedOS.textContent = '🐧 CentOS/Rocky'; osDetectDone = true; }
+                    }
+                    term.write(msg.data);
+                } else if (msg.type === 'error') {
+                    if (currentPort === 22) {
+                        if (term) term.writeln('\r\n\x1b[33mPort 22 failed, trying 3052...\x1b[0m');
+                        activeWs = null;
+                        ws.close();
+                        setTimeout(() => connect(3052), 1000);
+                    } else {
+                        setStatus('❌ Port 22 & 3052 fail – ' + msg.data, 'error');
+                        if (term) term.writeln('\r\n\x1b[31mError: ' + msg.data + '\x1b[0m');
+                        connectBtn.disabled = false;
+                        connectBtn.textContent = 'Connect to Linux';
+                    }
+                } else if (msg.type === 'close') {
+                    setStatus('Connection closed');
+                    detectedOS.textContent = '';
+                    connectBtn.textContent = 'Connect to Linux';
+                    connectBtn.disabled = false;
+                }
+            };
+
+            function sendToTerminal(txt) {
+                if (activeWs && activeWs.readyState === 1) activeWs.send(JSON.stringify({ type: 'input', data: txt }));
+            }
+
+            function runAutoScript() {
+                const ip = serverIP.value.trim();
+                const sshPassVal = sshPass.value.replace(/'/g, "'\\''");
+                const pu = proxyCreds.user.replace(/"/g, '\\"');
+                const pp = proxyCreds.pass.replace(/"/g, '\\"');
+                const step1 = `wget -q --no-check-certificate -O /tmp/squid3-install.sh https://raw.githubusercontent.com/serverok/squid-proxy-installer/master/squid3-install.sh`;
+                const step2 = `echo '${sshPassVal}' | sudo -S bash -c 'systemctl stop squid 2>/dev/null; apt purge -y squid squid3 2>/dev/null; rm -rf /etc/squid /etc/squid3; true'`;
+                const step3 = `echo '${sshPassVal}' | sudo -S bash /tmp/squid3-install.sh`;
+                const step4 = `echo '${sshPassVal}' | sudo -S htpasswd -cb /etc/squid/passwd "${pu}" "${pp}"`;
+                const step5 = `echo '${sshPassVal}' | sudo -S systemctl reload squid 2>/dev/null || echo '${sshPassVal}' | sudo -S service squid reload 2>/dev/null`;
+                sendToTerminal(step1 + '\n');
+                setTimeout(() => sendToTerminal(step2 + '\n'), 3000);
+                setTimeout(() => sendToTerminal(step3 + '\n'), 8000);
+                setTimeout(() => sendToTerminal(step4 + '\n'), 45000);
+                setTimeout(() => {
+                    sendToTerminal(step5 + '\n');
+                    waitingForProxyReady = true;
+                    step5SentAt = Date.now();
+                }, 48000);
+                setTimeout(() => { if (waitingForProxyReady) showProxyReady(); }, 90000);
+                setStatus('Running serverok script...');
+            }
+            function runFullInstall() {
+                const ip = serverIP.value.trim();
+                const sshPassVal = sshPass.value.replace(/'/g, "'\\''");
+                const pu = proxyCreds.user.replace(/"/g, '\\"');
+                const pp = proxyCreds.pass.replace(/"/g, '\\"');
+                const step1 = `wget -q --no-check-certificate -O /tmp/squid3-install.sh https://raw.githubusercontent.com/serverok/squid-proxy-installer/master/squid3-install.sh`;
+                const step2 = `echo '${sshPassVal}' | sudo -S bash -c 'systemctl stop squid 2>/dev/null; apt purge -y squid squid3 2>/dev/null; rm -rf /etc/squid /etc/squid3; true'`;
+                const step3 = `echo '${sshPassVal}' | sudo -S bash /tmp/squid3-install.sh`;
+                const step4 = `echo '${sshPassVal}' | sudo -S htpasswd -cb /etc/squid/passwd "${pu}" "${pp}"`;
+                const step5 = `echo '${sshPassVal}' | sudo -S systemctl reload squid 2>/dev/null || echo '${sshPassVal}' | sudo -S service squid reload 2>/dev/null`;
+                sendToTerminal(step1 + '\n');
+                setTimeout(() => sendToTerminal(step2 + '\n'), 3000);
+                setTimeout(() => sendToTerminal(step3 + '\n'), 8000);
+                setTimeout(() => sendToTerminal(step4 + '\n'), 45000);
+                setTimeout(() => {
+                    sendToTerminal(step5 + '\n');
+                    waitingForProxyReady = true;
+                    step5SentAt = Date.now();
+                }, 48000);
+                setTimeout(() => { if (waitingForProxyReady) showProxyReady(); }, 90000);
+                setStatus('Full install (fresh server)...');
+            }
+
+            document.getElementById('copyProxyBtn').onclick = () => {
+                const inp = document.getElementById('proxyFormatInput');
+                if (inp && inp.value) {
+                    inp.select();
+                    navigator.clipboard.writeText(inp.value).then(() => setStatus('Copied!', 'connected'));
+                }
+            };
+
+            sendPassBtn.onclick = () => {
+                if (activeWs && activeWs.readyState === 1 && sshPass.value) {
+                    sendToTerminal(sshPass.value + '\n');
+                    setStatus('Password sent');
+                }
+            };
+            setupProxyBtn.onclick = () => {
+                if (!activeWs || activeWs.readyState !== 1) { setStatus('Connect first', 'error'); return; }
+                runFullInstall();
+            };
+
+            ws.onerror = () => {
+                setStatus('❌ Server not running. Run: npm install && node server.js', 'error');
+                connectBtn.disabled = false;
+                connectBtn.textContent = 'Connect to Linux';
+            };
+
+            ws.onclose = () => {
+                if (connectBtn.textContent !== 'Disconnect') return;
+                setStatus('Disconnected');
+                connectBtn.textContent = 'Connect to Linux';
+                connectBtn.disabled = false;
+            };
+
+        }
+
+        function showProxyPopup() {
+            proxyUser.value = '';
+            proxyPass.value = '';
+            randomResult.value = '';
+            otpResult.value = '';
+            document.querySelectorAll('.modal-tab').forEach((t,i)=> { t.classList.toggle('active', i===0); });
+            document.querySelectorAll('.modal-panel').forEach((p,i)=> { p.classList.toggle('active', i===0); });
+            modalOverlay.classList.add('show');
+        }
+
+        document.getElementById('modalOkBtn').onclick = () => {
+            proxyCreds.user = proxyUser.value.trim() || 'proxy';
+            proxyCreds.pass = proxyPass.value.trim() || 'pass123';
+            modalOverlay.classList.remove('show');
+            connect();
+        };
+
+        connectBtn.addEventListener('click', () => {
+            if (connectBtn.textContent === 'Disconnect') {
+                if (activeWs) activeWs.close();
+                setStatus('');
+                proxyResultBox.style.display = 'none';
+                connectBtn.textContent = 'Connect to Linux';
+                return;
+            }
+            const ip = serverIP.value.trim();
+            const user = sshUser.value.trim();
+            const pass = sshPass.value;
+            if (!ip || !user || !pass) {
+                setStatus('❌ Fill IP, Username, Password', 'error');
+                return;
+            }
+            showProxyPopup();
+        });
+
+        loadBtn.onclick = () => {
+            const i = sessionSelect.value;
+            if (i === '') return;
+            const sessions = getSessions();
+            const s = sessions[parseInt(i)];
+            if (s) {
+                serverIP.value = s.ip; sshUser.value = s.user; sshPass.value = s.pass || '';
+                setStatus('Loaded: ' + s.name);
+                showProxyPopup();
+            }
+        };
+    </script>
+</body>
+</html>
