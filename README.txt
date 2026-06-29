@@ -1,19 +1,27 @@
-=== Web SSH Terminal - Setup Instructions ===
+=== Proxy Checker — Setup ===
 
-1. Open Command Prompt or PowerShell in this folder:
-   cd C:\Users\admin\Desktop\proxy-setup
+1. Open terminal in this folder:
+   cd proxy-setup
 
 2. Install dependencies:
    npm install
 
-3. Start the server:
-   node server.js
+3. Start server:
+   npm start
 
-4. Open browser and go to:
+4. Open browser:
    http://localhost:3000
 
-5. Enter your Linux VPS: IP, Username, Password
-6. Click "Connect to Linux"
-7. Real terminal will open - type any command (ls, apt install squid, etc.)
+Features:
+- Single & bulk proxy check (up to 500)
+- HTTP, HTTPS, SOCKS4, SOCKS5 support
+- Speed test (response time in ms)
+- IP, country, city, ISP detection
+- Anonymity check
+- Copy live proxies / Export CSV
 
-Note: Your VPS must be reachable from your PC (port 22 open).
+Supported formats:
+  ip:port
+  ip:port:user:pass
+  user:pass@ip:port
+  socks5://ip:port:user:pass

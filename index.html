@@ -2,701 +2,2668 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One-Click Proxy Setup | Web SSH Terminal</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Primary SEO -->
+    <title>Proxy Checker Online — Free Proxy Test Tool | HTTP, HTTPS, SOCKS5</title>
+    <meta name="description" content="ProxyChecker is a free online proxy checker. Instantly test HTTP, HTTPS, SOCKS4 & SOCKS5 proxies — bulk check, IP lookup, IRCTC & website tests. No signup required.">
+    <meta name="keywords" content="proxy checker, proxychecker, proxy checker online, free proxy checker, check proxy, test proxy, proxy tester, socks5 checker, http proxy checker, bulk proxy checker, irctc proxy checker, proxy ip checker, online proxy test">
+    <meta name="author" content="OceanLinux">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <link rel="canonical" href="__SITE_URL__/">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="application-name" content="ProxyChecker">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="__SITE_URL__/">
+    <meta property="og:title" content="Proxy Checker Online — Free Proxy Test Tool">
+    <meta property="og:description" content="Test if your proxy is working. Free online proxy checker for HTTP, HTTPS, SOCKS4 & SOCKS5. Bulk check, IP geolocation & website tests.">
+    <meta property="og:site_name" content="ProxyChecker">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Proxy Checker Online — Free Proxy Test Tool">
+    <meta name="twitter:description" content="Free proxychecker — instantly test HTTP, HTTPS, SOCKS5 proxies. Bulk check & IP lookup. Built by OceanLinux.">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "__SITE_URL__/#website",
+                "url": "__SITE_URL__/",
+                "name": "ProxyChecker",
+                "alternateName": ["Proxy Checker", "Proxy Checker Online", "Free Proxy Checker", "ProxyChecker Tool"],
+                "description": "Free online proxy checker to test HTTP, HTTPS, SOCKS4 and SOCKS5 proxies instantly.",
+                "inLanguage": "en-IN",
+                "publisher": { "@id": "__SITE_URL__/#organization" }
+            },
+            {
+                "@type": "Organization",
+                "@id": "__SITE_URL__/#organization",
+                "name": "OceanLinux",
+                "url": "https://oceanlinux.com",
+                "logo": { "@type": "ImageObject", "url": "https://oceanlinux.com/favicon.ico" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "__SITE_URL__/#app",
+                "name": "ProxyChecker",
+                "alternateName": "Proxy Checker",
+                "url": "__SITE_URL__/",
+                "description": "Free online proxy checker. Test single or bulk proxies with HTTP, HTTPS, SOCKS4 and SOCKS5 support. Check exit IP, city, country, latency and website access including IRCTC.",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web Browser",
+                "browserRequirements": "Requires JavaScript",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "INR",
+                    "description": "Free proxy checking tool"
+                },
+                "featureList": [
+                    "HTTP proxy checker",
+                    "HTTPS proxy checker",
+                    "SOCKS4 and SOCKS5 checker",
+                    "Bulk proxy check up to 500 proxies",
+                    "IP geolocation lookup",
+                    "Website access test",
+                    "IRCTC proxy test"
+                ],
+                "provider": { "@id": "__SITE_URL__/#organization" }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "__SITE_URL__/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is a proxy checker?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "A proxy checker is an online tool that tests whether a proxy server is working. ProxyChecker verifies connectivity, exit IP address, location, latency, and whether the proxy can access target websites."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I check if my proxy is working?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Enter your proxy in ip:port:username:password format on ProxyChecker, select protocol (HTTP, HTTPS, SOCKS4 or SOCKS5), choose a target website, and click Check Proxy. Results show live, blocked, or dead status with exit IP details."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does ProxyChecker support SOCKS5 and HTTP proxies?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. ProxyChecker supports HTTP, HTTPS, SOCKS4, and SOCKS5 proxies. You can test authenticated proxies with username and password."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I bulk check multiple proxies at once?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Use Bulk Check mode in More Options to paste up to 500 proxies, one per line. ProxyChecker tests them in parallel and shows working vs failed counts."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is ProxyChecker free to use?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. ProxyChecker is completely free with no signup required. It is built and maintained by OceanLinux."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f0f14;
-            --bg-card: #16161d;
-            --bg-input: #1e1e28;
-            --accent: #7c3aed;
-            --success: #22c55e;
-            --text: #e4e4e7;
-            --text-muted: #71717a;
-            --border: #27272a;
+            --blue: #3b82f6; --purple: #8b5cf6; --pink: #ec4899;
+            --indigo: #6366f1; --violet: #a855f7;
+            --text: #f1f5f9; --muted: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --input-bg: rgba(30, 41, 59, 0.9);
+            --border: rgba(255,255,255,0.1);
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --page-max: 520px;
+            --popup-max: 460px;
+            --space-xs: clamp(0.5rem, 2vw, 0.75rem);
+            --space-sm: clamp(0.75rem, 2.5vw, 1rem);
+            --space-md: clamp(1rem, 3vw, 1.5rem);
+            --space-lg: clamp(1.5rem, 4vw, 2.5rem);
+            --font-base: clamp(0.875rem, 2.5vw, 1rem);
+            --font-title: clamp(1.375rem, 5vw, 1.75rem);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            background: #060812;
             min-height: 100vh;
-            background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 58, 237, 0.15), transparent);
+            min-height: 100dvh;
+            color: var(--text);
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            font-size: var(--font-base);
         }
-        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
-        header { text-align: center; margin-bottom: 3rem; }
-        .badge {
+
+        /* ── 3D Animated Background ── */
+        .bg-scene {
+            position: fixed; inset: 0; z-index: 0;
+            overflow: hidden; pointer-events: none;
+            --px: 0; --py: 0;
+        }
+
+        .bg-aurora {
+            position: absolute; inset: -40%;
+            background:
+                radial-gradient(ellipse 50% 40% at 25% 45%, rgba(59,130,246,0.28) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 35% at 75% 25%, rgba(139,92,246,0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 30% at 55% 75%, rgba(236,72,153,0.16) 0%, transparent 60%);
+            filter: blur(50px);
+            transform: translate(calc(var(--px) * -18px), calc(var(--py) * -14px));
+            animation: auroraPulse 18s ease-in-out infinite alternate;
+            will-change: transform, filter;
+        }
+
+        @keyframes auroraPulse {
+            0% { filter: blur(48px) hue-rotate(0deg); opacity: 0.85; }
+            100% { filter: blur(58px) hue-rotate(12deg); opacity: 1; }
+        }
+
+        .bg-nebula {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 55%, #060812 100%);
+            opacity: 0.95;
+        }
+
+        .bg-grid-floor {
+            position: absolute; bottom: -10%; left: -60%; width: 220%; height: 70%;
+            background-image:
+                linear-gradient(rgba(99,102,241,0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.12) 1px, transparent 1px);
+            background-size: 55px 55px;
+            transform: perspective(600px) rotateX(72deg);
+            transform-origin: center top;
+            mask-image: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 75%);
+            animation: gridScroll 20s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 55px; }
+        }
+
+        .bg-orbs {
+            position: absolute; inset: 0; transform-style: preserve-3d; perspective: 800px;
+            transform: translate(calc(var(--px) * 25px), calc(var(--py) * 18px));
+        }
+
+        .bg-orb {
+            position: absolute; border-radius: 50%;
+            animation: orbFloat 22s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .bg-orb.o1 {
+            width: 280px; height: 280px; top: 8%; left: -5%;
+            background: radial-gradient(circle at 35% 35%, rgba(59,130,246,0.35), rgba(59,130,246,0.05) 60%, transparent 70%);
+            filter: blur(2px);
+            animation-duration: 24s;
+        }
+
+        .bg-orb.o2 {
+            width: 220px; height: 220px; top: 55%; right: -8%;
+            background: radial-gradient(circle at 40% 40%, rgba(139,92,246,0.32), rgba(139,92,246,0.04) 55%, transparent 70%);
+            animation-duration: 20s; animation-delay: -5s;
+        }
+
+        .bg-orb.o3 {
+            width: 160px; height: 160px; bottom: 18%; left: 15%;
+            background: radial-gradient(circle at 45% 45%, rgba(236,72,153,0.28), transparent 65%);
+            animation-duration: 18s; animation-delay: -10s;
+        }
+
+        .bg-orb.o4 {
+            width: 120px; height: 120px; top: 22%; right: 18%;
+            background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.4), transparent 60%);
+            animation-duration: 16s; animation-delay: -3s;
+            box-shadow: 0 0 60px rgba(99,102,241,0.25);
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(15px, -20px); }
+            66% { transform: translate(-10px, 12px); }
+        }
+
+        .bg-stars-layer {
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(white, rgba(255,255,255,.25) 1.5px, transparent 2.5px),
+                radial-gradient(white, rgba(255,255,255,.18) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.12) 1.5px, transparent 2.5px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 30px 60px, 130px 270px;
+            animation: starsDrift 200s linear infinite;
+            transform: translate(calc(var(--px) * 8px), calc(var(--py) * 6px));
+        }
+
+        @keyframes starsDrift {
+            from { background-position: 0 0, 30px 60px, 130px 270px; }
+            to { background-position: 550px 550px, 380px 410px, 380px 520px; }
+        }
+
+        .bg-vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(6,8,18,0.65) 100%);
+        }
+
+        .bg-shooting-star {
+            position: absolute; width: 80px; height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            border-radius: 2px; opacity: 0;
+            animation: shoot 8s ease-in-out infinite;
+        }
+
+        .bg-shooting-star.s1 { top: 15%; left: 20%; animation-delay: 0s; }
+        .bg-shooting-star.s2 { top: 35%; left: 70%; animation-delay: 4s; transform: rotate(-25deg); }
+
+        @keyframes shoot {
+            0%, 85%, 100% { opacity: 0; transform: translateX(0) rotate(-35deg); }
+            88% { opacity: 1; }
+            95% { opacity: 0; transform: translateX(180px) rotate(-35deg); }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px) perspective(800px) rotateX(6deg);
+            transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-stagger.visible .plan-card:nth-child(1) { transition-delay: 0.05s; }
+        .reveal-stagger.visible .plan-card:nth-child(2) { transition-delay: 0.15s; }
+        .reveal-stagger.visible .plan-card:nth-child(3) { transition-delay: 0.25s; }
+
+        img, svg { max-width: 100%; height: auto; }
+
+        .app-container {
+            width: 100%; max-width: 100vw; min-height: 100vh; min-height: 100dvh;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: flex-start;
+            gap: clamp(12px, 3vw, 20px);
+            padding: var(--space-lg) var(--space-sm) var(--space-lg);
+            position: relative; z-index: 1;
+        }
+
+        /* Main card — 3D glass */
+        .card-container {
+            --tilt-x: 0deg; --tilt-y: 0deg;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px) saturate(1.2);
+            border-radius: clamp(12px, 3vw, 16px);
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.35),
+                0 0 30px rgba(139,92,246,0.12),
+                0 0 60px rgba(59,130,246,0.08),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            width: 100%; max-width: min(var(--page-max), 100%);
+            border: 1px solid var(--border);
+            position: relative; z-index: 1;
+            flex-shrink: 0;
+            transform-style: preserve-3d;
+            transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            transition: transform 0.25s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            animation: cardEntrance 0.9s var(--ease-out) forwards;
+        }
+
+        .card-container::before {
+            content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.45), rgba(139,92,246,0.35), rgba(236,72,153,0.35), rgba(59,130,246,0.45));
+            background-size: 300% 300%;
+            animation: borderGlow 8s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none; z-index: 0;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: perspective(1200px) rotateX(12deg) translateY(40px) scale(0.96); }
+            to { opacity: 1; transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .card-content { padding: var(--space-lg) var(--space-md) var(--space-md); position: relative; z-index: 1; }
+
+        .floating-particles { position: absolute; inset: 0; overflow: hidden; z-index: 0; border-radius: 16px; }
+        .particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0.5; animation: float 20s infinite ease-in-out; }
+        @keyframes float {
+            0%,100% { transform: translate(0,0); } 25% { transform: translate(10px,-15px); }
+            50% { transform: translate(-5px,-25px); } 75% { transform: translate(-15px,-10px); }
+        }
+        .p1 { top:10%; left:10%; background:var(--blue); }
+        .p2 { top:20%; left:80%; animation-delay:2s; background:var(--purple); }
+        .p3 { top:40%; left:40%; animation-delay:4s; background:var(--pink); }
+        .p4 { top:60%; left:20%; animation-delay:6s; background:var(--blue); }
+        .p5 { top:80%; left:60%; animation-delay:8s; background:var(--purple); }
+        .p6 { top:15%; left:55%; animation-delay:10s; background:var(--pink); }
+
+        .title {
+            text-align: center; margin-bottom: var(--space-md);
+            font-weight: 700; font-size: var(--font-title); letter-spacing: 0.5px;
+            position: relative; z-index: 2; line-height: 1.2;
+            animation: titleFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .title-word-2 { margin-left: clamp(6px, 2vw, 10px); animation-delay: 0.5s; }
+
+        .title-word {
             display: inline-block;
-            background: rgba(124, 58, 237, 0.2);
-            color: var(--accent);
-            padding: 0.35rem 0.85rem;
-            border-radius: 2rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: gradText 6s ease infinite;
         }
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+
+        @keyframes gradText {
+            0%,100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
         }
-        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
-        .features { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
-        .feature { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
-        .step { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--bg-card); border-radius: 0.5rem; border: 1px solid var(--border); font-size: 0.9rem; }
-        .steps { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
-        .step-num { background: var(--accent); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; }
-        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
-        .card { background: var(--bg-card); border-radius: 1rem; border: 1px solid var(--border); overflow: hidden; }
-        .card-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 1rem; }
-        .form-body { padding: 1.5rem; }
-        .quick-paste { margin-bottom: 1.5rem; }
-        .quick-paste label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-        .quick-paste input, .form-group input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            color: var(--text);
-            font-size: 0.9rem;
-            font-family: 'JetBrains Mono', monospace;
+
+        /* Form */
+        .form-container { position: relative; z-index: 2; }
+
+        .input-container { position: relative; margin-bottom: 20px; }
+
+        .input, textarea {
+            width: 100%; max-width: 100%; padding: clamp(12px, 3vw, 14px) clamp(14px, 3vw, 16px);
+            font-size: max(16px, 1rem);
+            border: 2px solid var(--border); border-radius: 10px;
+            background: var(--input-bg); color: var(--text);
+            font-family: 'Courier New', monospace;
+            transition: border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            resize: vertical;
         }
-        .divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; }
-        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-        .divider span { font-size: 0.8rem; color: var(--text-muted); }
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted); }
-        .form-group input { padding: 0.85rem 1rem; font-size: 1rem; }
-        .form-group input:focus { outline: none; border-color: var(--accent); }
-        .btn-connect {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
-            border: none;
-            border-radius: 0.5rem;
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-family: inherit;
-            margin-top: 0.5rem;
+
+        textarea { min-height: 100px; font-size: 13px; display: none; }
+        textarea.show { display: block; margin-bottom: 16px; }
+
+        .input::placeholder { color: var(--muted); }
+
+        .input:focus, textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.25), 0 8px 24px rgba(59,130,246,0.12);
+            outline: none;
+            transform: translateY(-1px);
         }
-        .btn-connect:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3); }
-        .btn-connect:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .terminal { min-height: 400px; display: flex; flex-direction: column; }
-        .terminal-header {
-            padding: 0.75rem 1rem;
-            background: var(--bg-input);
-            border-bottom: 1px solid var(--border);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+
+        .input-focus-effect {
+            position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            transition: width 0.4s; border-radius: 2px;
         }
-        .terminal-dots { display: flex; gap: 6px; }
-        .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
-        .terminal-dots span:nth-child(1) { background: #ef4444; }
-        .terminal-dots span:nth-child(2) { background: #eab308; }
-        .terminal-dots span:nth-child(3) { background: #22c55e; }
-        .terminal-body {
-            flex: 1;
-            padding: 12px;
-            min-height: 340px;
-            background: #0d0d0f;
+
+        .input:focus + .input-focus-effect { width: 100%; }
+
+        .button {
+            width: 100%; max-width: 100%;
+            padding: clamp(12px, 3vw, 14px) clamp(16px, 4vw, 20px);
+            font-size: max(16px, 1rem);
+            border: none; border-radius: 10px; cursor: pointer;
+            min-height: 48px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: white; font-weight: 600; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(59,130,246,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-smooth), background 0.35s;
+            position: relative; overflow: hidden;
+            transform-style: preserve-3d;
         }
-        .terminal-placeholder {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            padding: 1rem;
+
+        .button::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.55s var(--ease-smooth);
         }
-        .info-box { margin-top: 2rem; padding: 1.5rem; background: rgba(124, 58, 237, 0.1); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 0.75rem; }
-        .info-box h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
-        .info-box ul { list-style: none; color: var(--text-muted); font-size: 0.9rem; }
-        .info-box li { padding: 0.25rem 0; }
-        .status { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
-        .status.connected { color: var(--success); }
-        .status.error { color: #ef4444; }
-        .sessions { margin-bottom: 1.5rem; }
-        .sessions label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-        .session-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
-        .session-row select {
-            flex: 1;
-            padding: 0.75rem 1rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            color: var(--text);
-            font-size: 0.95rem;
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 10px 28px rgba(59,130,246,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+            background: linear-gradient(135deg, var(--purple), var(--blue));
         }
-        .btn-small {
-            padding: 0.75rem 1rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            color: var(--text);
-            cursor: pointer;
-            font-size: 0.85rem;
+
+        .button:active:not(:disabled) {
+            transform: translateY(-1px) scale(0.98);
+            transition-duration: 0.1s;
         }
-        .btn-small:hover { border-color: var(--accent); }
-        .modal-overlay {
+
+        .button:hover::before { left: 100%; }
+        .button:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .button-icon { display: flex; transition: transform 0.3s; }
+        .button:hover .button-icon { transform: translateX(3px); }
+
+        .spinner {
+            width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* More options */
+        .more-toggle {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 18px; padding: 10px 16px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 10px; color: var(--muted);
+            font-size: 0.82rem; font-family: inherit; cursor: pointer;
+            transition: all 0.3s var(--ease-smooth); position: relative; z-index: 2; width: 100%;
+        }
+
+        .more-toggle:hover { color: var(--text); border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.08); transform: translateY(-1px); }
+        .more-toggle.open { color: var(--text); border-color: rgba(99,102,241,0.5); background: rgba(99,102,241,0.1); }
+        .more-toggle svg { transition: transform 0.4s var(--ease-spring); }
+        .more-toggle.open svg { transform: rotate(180deg); }
+
+        .more-panel {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.55s var(--ease-out), opacity 0.4s var(--ease-smooth), margin 0.4s var(--ease-smooth);
+            opacity: 0;
+        }
+
+        .more-panel.open {
+            max-height: 1200px; opacity: 1; margin-top: 14px;
+            background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: clamp(12px, 3vw, 16px);
+            overflow: hidden;
+            animation: panelGlow 0.6s var(--ease-out);
+        }
+
+        @keyframes panelGlow {
+            from { box-shadow: 0 0 0 rgba(99,102,241,0); }
+            to { box-shadow: 0 8px 32px rgba(99,102,241,0.08); }
+        }
+
+        #websiteSection { margin-bottom: 12px; }
+
+        .site-list-wrap {
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .site-list-wrap::after {
+            content: ''; pointer-events: none;
+            position: absolute; bottom: 0; left: 0; right: 6px; height: 28px;
+            background: linear-gradient(to top, rgba(15,23,42,0.95), transparent);
+            border-radius: 0 0 10px 10px;
+            opacity: 0; transition: opacity 0.2s;
+        }
+
+        .site-list-wrap.can-scroll::after { opacity: 1; }
+
+        .site-list-hint {
+            font-size: 0.65rem; color: #64748b; text-align: center;
+            margin-top: 6px; display: none;
+        }
+
+        .site-list-wrap.can-scroll + .site-list-hint { display: block; }
+
+        .options-section { margin-bottom: 16px; }
+        .options-section:last-child { margin-bottom: 0; }
+
+        .options-section-header {
+            font-size: 0.7rem; font-weight: 600; color: #64748b;
+            text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 10px;
+        }
+
+        .options-section-header .hint {
+            font-weight: 400; text-transform: none; letter-spacing: 0;
+            color: #475569; margin-left: 6px;
+        }
+
+        /* Segmented controls */
+        .seg-control {
+            display: flex; gap: 0; padding: 3px; flex-wrap: wrap;
+            background: rgba(0,0,0,0.25); border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .seg-control button {
+            flex: 1 1 auto; min-width: 0;
+            padding: 9px 10px; border-radius: 8px; border: none;
+            min-height: 42px;
+            background: transparent; color: var(--muted); font-size: 0.78rem;
+            font-weight: 500; cursor: pointer; font-family: inherit;
+            transition: all 0.3s var(--ease-smooth); white-space: nowrap;
+        }
+
+        .seg-control button.active {
+            background: rgba(99,102,241,0.2); color: #e2e8f0;
+            box-shadow: inset 0 0 0 1px rgba(99,102,241,0.45), 0 4px 12px rgba(99,102,241,0.15);
+            transform: scale(1.02);
+        }
+
+        .seg-control button:hover:not(.active) { color: #cbd5e1; transform: translateY(-1px); }
+
+        /* Selected target summary */
+        .target-preview {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .target-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.08);
+            border-color: rgba(99,102,241,0.25);
+        }
+
+        .target-preview-info { flex: 1; min-width: 0; }
+
+        .target-preview-label {
+            font-size: 0.65rem; color: #64748b; text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 600; margin-bottom: 4px;
+        }
+
+        .target-preview-name {
+            font-size: 0.9rem; font-weight: 600; color: #f1f5f9;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .target-preview-url {
+            font-size: 0.72rem; color: #64748b; margin-top: 3px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+        }
+
+        .target-status-badge {
+            flex-shrink: 0; font-size: 0.65rem; font-weight: 600;
+            padding: 4px 10px; border-radius: 20px; letter-spacing: 0.3px;
+            color: #34d399; background: rgba(52,211,153,0.1);
+            border: 1px solid rgba(52,211,153,0.25);
+        }
+
+        /* Website list — single column, scrollable */
+        .site-list {
+            display: block;
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+            background: rgba(0,0,0,0.2);
+            max-height: 220px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(99,102,241,0.55) rgba(255,255,255,0.06);
+        }
+
+        .site-list::-webkit-scrollbar { width: 6px; }
+        .site-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05); border-radius: 0 10px 10px 0; margin: 4px 0;
+        }
+        .site-list::-webkit-scrollbar-thumb {
+            background: rgba(99,102,241,0.55); border-radius: 4px;
+            min-height: 36px;
+        }
+        .site-list::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.75); }
+
+        .site-item {
+            display: flex; align-items: center; gap: clamp(8px, 2vw, 12px);
+            width: 100%; padding: clamp(10px, 2.5vw, 11px) clamp(12px, 3vw, 14px);
+            min-height: 44px; border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: transparent; cursor: pointer;
+            text-align: left; font-family: inherit;
+            transition: background 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth), padding-left 0.25s;
+        }
+
+        .site-item:last-child { border-bottom: none; }
+        .site-item:hover { background: rgba(255,255,255,0.04); transform: translateX(4px); }
+        .site-item.active { background: rgba(99,102,241,0.1); transform: translateX(2px); }
+
+        .site-radio {
+            width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.2); transition: all 0.18s;
+            position: relative;
+        }
+
+        .site-item.active .site-radio {
+            border-color: #6366f1; background: #6366f1;
+            box-shadow: inset 0 0 0 3px #1e1b4b;
+        }
+
+        .site-item-body {
+            flex: 1; min-width: 0;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+
+        .site-item-name {
+            font-size: 0.84rem; font-weight: 500; color: #cbd5e1;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .site-item-domain {
+            font-size: clamp(0.65rem, 2vw, 0.71rem); color: #475569; flex-shrink: 1;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .site-item.active .site-item-name { color: #f1f5f9; font-weight: 600; }
+        .site-item.active .site-item-domain { color: #818cf8; }
+
+        #customUrlWrap { display: none; margin-top: 10px; }
+        #customUrlWrap.show { display: block; }
+
+        #customUrlWrap .input { font-size: max(16px, 0.82rem); padding: 11px 14px; }
+
+        /* Protocol */
+        .protocol-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+        .protocol-btn {
+            padding: clamp(8px, 2vw, 10px) 4px; border-radius: 8px;
+            min-height: 40px; border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(30,41,59,0.55); color: var(--muted);
+            font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit;
+            transition: all 0.3s var(--ease-smooth); text-align: center;
+        }
+
+        .protocol-btn:hover { border-color: rgba(99,102,241,0.4); color: var(--text); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(99,102,241,0.12); }
+        .protocol-btn.active {
+            border-color: rgba(99,102,241,0.5); color: #e2e8f0;
+            background: rgba(99,102,241,0.15);
+            box-shadow: 0 4px 16px rgba(99,102,241,0.2);
+            transform: translateY(-1px);
+        }
+
+        .mode-row { /* kept for JS */ }
+
+        .chip-row { display: none; }
+        .chip { display: none; }
+        .opt-label { display: none; }
+        .target-line { display: none; }
+
+        .card-footer {
+            display: flex; justify-content: center; padding-bottom: 24px;
+            position: relative; z-index: 2;
+        }
+
+        .pulse-circle {
+            width: 6px; height: 6px; background: var(--blue); border-radius: 50%; position: relative;
+        }
+
+        .pulse-circle::before, .pulse-circle::after {
+            content: ''; position: absolute; inset: 0; background: var(--blue);
+            border-radius: 50%; z-index: -1; opacity: 0.7;
+        }
+
+        .pulse-circle::before { animation: pulse 2s ease-out infinite; }
+        .pulse-circle::after { animation: pulse 2s 1s ease-out infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        /* ── Full-screen 3D Loader ── */
+        .loader-overlay {
+            display: none; position: fixed; inset: 0; z-index: 10000;
+            background: rgba(4, 6, 14, 0.92); backdrop-filter: blur(20px);
+            align-items: center; justify-content: center;
+            perspective: 900px;
+        }
+
+        .loader-overlay.show { display: flex; animation: loaderFadeIn 0.35s ease; }
+
+        @keyframes loaderFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .loader-scene {
+            text-align: center; transform-style: preserve-3d;
+            animation: loaderSceneIn 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
+        }
+
+        @keyframes loaderSceneIn {
+            from { opacity: 0; transform: scale(0.7) rotateX(20deg); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .loader-orbit {
+            position: relative; width: clamp(90px, 22vw, 130px); height: clamp(90px, 22vw, 130px);
+            margin: 0 auto 28px; transform-style: preserve-3d;
+        }
+
+        .orbit-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 2px solid transparent; transform-style: preserve-3d;
+        }
+
+        .orbit-ring.r1 {
+            border-top-color: var(--blue); border-right-color: rgba(59,130,246,0.2);
+            animation: orbit3d 1.4s linear infinite;
+        }
+
+        .orbit-ring.r2 {
+            inset: 12px;
+            border-bottom-color: var(--purple); border-left-color: rgba(139,92,246,0.2);
+            animation: orbit3d 1.8s linear infinite reverse;
+        }
+
+        .orbit-ring.r3 {
+            inset: 24px;
+            border-top-color: var(--pink); border-right-color: rgba(236,72,153,0.15);
+            animation: orbit3d 2.2s linear infinite;
+        }
+
+        @keyframes orbit3d {
+            0% { transform: rotateX(65deg) rotateZ(0deg); }
+            100% { transform: rotateX(65deg) rotateZ(360deg); }
+        }
+
+        .loader-core {
+            position: absolute; inset: 36px; border-radius: 50%;
+            background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 40px rgba(99,102,241,0.6), inset 0 2px 8px rgba(255,255,255,0.25);
+            animation: corePulse 1.5s ease-in-out infinite;
+            font-size: 1.6rem;
+        }
+
+        @keyframes corePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(99,102,241,0.6); }
+            50% { transform: scale(1.06); box-shadow: 0 0 60px rgba(139,92,246,0.8); }
+        }
+
+        .loader-title {
+            font-size: 1.35rem; font-weight: 700; margin-bottom: 8px;
+            background: linear-gradient(90deg, #fff, #c4b5fd, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: shimmerText 2s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .loader-step {
+            font-size: 0.88rem; color: var(--muted); margin-bottom: 20px;
+            min-height: 1.4em; transition: opacity 0.3s;
+        }
+
+        .loader-bar {
+            width: min(220px, 80vw); height: 4px; margin: 0 auto 16px;
+            background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .loader-bar-fill {
+            height: 100%; width: 0%; border-radius: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+            background-size: 200% 100%;
+            animation: barShimmer 1.5s linear infinite;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(99,102,241,0.7);
+        }
+
+        @keyframes barShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .loader-dots { display: flex; gap: 6px; justify-content: center; }
+        .loader-dots span {
+            width: 7px; height: 7px; border-radius: 50%; background: var(--indigo);
+            animation: dotBounce 1.2s ease-in-out infinite;
+        }
+        .loader-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--purple); }
+        .loader-dots span:nth-child(3) { animation-delay: 0.4s; background: var(--pink); }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ── Result popup — premium 3D ── */
+        .popup-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
+            z-index: 9999; align-items: center; justify-content: center;
+            padding: clamp(12px, 4vw, 24px);
+            overflow: hidden;
+        }
+
+        .popup-overlay.show { display: flex; animation: overlayIn 0.35s var(--ease-smooth); perspective: 1200px; }
+
+        @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .result-popup {
+            position: relative; width: 100%;
+            max-width: min(400px, calc(100vw - 24px));
+            border-radius: 16px; overflow: hidden;
+            background: #131829;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.5), 0 0 40px rgba(99,102,241,0.15);
+            transform-style: preserve-3d;
+            animation: popupIn3d 0.55s var(--ease-spring) forwards;
+        }
+
+        @keyframes popupIn3d {
+            from { opacity: 0; transform: perspective(800px) rotateX(12deg) scale(0.88) translateY(24px); }
+            to { opacity: 1; transform: perspective(800px) rotateX(0deg) scale(1) translateY(0); }
+        }
+
+        .result-popup.state-success { border-color: rgba(16,185,129,0.3); }
+        .result-popup.state-warning { border-color: rgba(245,158,11,0.3); }
+        .result-popup.state-error { border-color: rgba(239,68,68,0.3); }
+
+        .popup-close-x {
+            position: absolute; top: 14px; right: 14px; z-index: 10;
+            width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06); color: var(--muted);
+            cursor: pointer; font-size: 1rem; line-height: 1;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; font-family: inherit;
+        }
+
+        .popup-close-x:hover { background: rgba(255,255,255,0.12); color: #fff; transform: rotate(90deg); }
+
+        .popup-particles {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+        }
+
+        .popup-particle {
+            position: absolute; width: 4px; height: 4px; border-radius: 50%;
+            animation: particleBurst 1.2s ease-out forwards;
+        }
+
+        @keyframes particleBurst {
+            0% { opacity: 1; transform: translate(0,0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        .popup-glow { display: none; }
+
+        .result-popup-inner {
+            position: relative; z-index: 1; padding: 20px 20px 16px;
+        }
+
+        .popup-header {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 16px; padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .result-icon-wrap {
+            position: relative; width: 48px; height: 48px; flex-shrink: 0;
+            margin: 0; transform: none; animation: none;
+        }
+
+        .icon-ring { display: none; }
+
+        .result-icon {
+            width: 100%; height: 100%; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; box-shadow: none;
+        }
+
+        .result-icon.success { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+        .result-icon.warning { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+        .result-icon.error { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+        .popup-header-text { flex: 1; min-width: 0; }
+
+        .result-title { display: none; }
+
+        .result-subtitle {
+            text-align: left; font-size: 1rem; font-weight: 600;
+            margin-bottom: 2px; text-shadow: none; line-height: 1.3;
+        }
+
+        .result-subtitle.success { color: #34d399; }
+        .result-subtitle.warning { color: #fbbf24; }
+        .result-subtitle.error { color: #f87171; }
+
+        .popup-latency {
+            font-size: 0.75rem; color: #64748b; font-weight: 500;
+        }
+
+        .popup-latency strong { color: #94a3b8; font-weight: 600; }
+
+        .status-badge-wrap { display: none; }
+
+        /* Compact detail table — no scroll, no boxes */
+        .detail-table {
+            display: flex; flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px; overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .detail-table-row {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 12px; padding: 9px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8125rem; line-height: 1.35;
+        }
+
+        .detail-table-row:last-child { border-bottom: none; }
+        .detail-table-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+        .detail-table-label {
+            color: #64748b; font-weight: 500; flex-shrink: 0;
+            min-width: 72px;
+        }
+
+        .detail-table-value {
+            color: #e2e8f0; font-weight: 500; text-align: right;
+            word-break: break-word; flex: 1;
+        }
+
+        .detail-table-value.green { color: #34d399; }
+        .detail-table-value.mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.78rem; }
+
+        .detail-grid { display: none; }
+        .detail-item { display: none; }
+
+        .result-proxy {
+            background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px; padding: 8px 10px;
+            font-family: 'Consolas', 'Courier New', monospace; font-size: 0.72rem;
+            word-break: break-all; margin-bottom: 12px; text-align: left;
+            color: #64748b; line-height: 1.4;
+        }
+
+        .popup-actions { display: flex; gap: 8px; }
+
+        .popup-btn {
+            flex: 1; padding: 11px; border-radius: 8px; border: none;
+            font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+            transition: opacity 0.2s; min-height: 42px;
+        }
+
+        .popup-btn.primary {
+            background: #6366f1; color: #fff;
+        }
+
+        .popup-btn.primary:hover { opacity: 0.9; }
+
+        .popup-btn.secondary {
+            background: transparent; border: 1px solid rgba(255,255,255,0.12);
+            color: #94a3b8;
+        }
+
+        .popup-btn.secondary:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+        .popup-btn:hover { transform: none; }
+
+        /* Bulk results inline */
+        .bulk-results {
+            display: none; width: 100%; max-width: min(var(--page-max), 100%);
+            margin-top: 16px; background: var(--card-bg);
+            border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; animation: fadeUp 0.5s ease;
+        }
+
+        .bulk-results.show { display: block; }
+
+        .bulk-head {
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        }
+
+        .bulk-stats { display: flex; gap: 12px; font-size: 0.78rem; }
+        .bulk-stats .ok { color: var(--success); }
+        .bulk-stats .bad { color: var(--danger); }
+
+        .bulk-actions { display: flex; gap: 6px; }
+        .bulk-actions button {
+            padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+            background: transparent; color: var(--muted); font-size: 0.72rem;
+            cursor: pointer; font-family: inherit;
+        }
+
+        .bulk-actions button:hover { border-color: var(--indigo); color: #fff; }
+
+        .bulk-list { max-height: 280px; overflow-y: auto; }
+
+        .bulk-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.78rem;
+        }
+
+        .bulk-item:hover { background: rgba(99,102,241,0.05); }
+
+        .bulk-proxy { font-family: monospace; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .badge {
+            padding: 3px 8px; border-radius: 12px; font-size: 0.68rem; font-weight: 600; white-space: nowrap;
+        }
+
+        .badge.live { background: rgba(16,185,129,0.15); color: var(--success); }
+        .badge.dead { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .badge.blocked { background: rgba(245,158,11,0.15); color: var(--warning); }
+
+        /* Ad banner — premium motion */
+        .ad-banner-container {
+            background: linear-gradient(135deg, #2a3f8d, #1a285d, #312e81, #1a285d);
+            background-size: 300% 300%;
+            border-radius: 14px;
+            padding: 16px 14px 12px; margin-top: 0;
+            position: relative; overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 30px rgba(42,63,141,0.2);
+            border: 1px solid rgba(255,255,255,0.12);
+            width: 100%; max-width: min(var(--page-max), 100%);
+            flex-shrink: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s;
+            animation: adFloat 0.9s var(--ease-out) 0.2s forwards, adBgShift 8s ease infinite, adGlowPulse 3.5s 1.2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes adFloat {
+            from { opacity: 0; transform: translateY(24px) perspective(600px) rotateX(8deg); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes adBgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes adGlowPulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 28px rgba(42,63,141,0.22); }
+            50% { box-shadow: 0 12px 36px rgba(0,0,0,0.28), 0 0 50px rgba(99,102,241,0.35); }
+        }
+
+        .ad-banner-container:hover {
+            transform: translateY(-5px) scale(1.015);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.28), 0 0 55px rgba(99,102,241,0.3);
+            animation-play-state: paused;
+        }
+
+        .ad-banner-container:hover .ad-cta { animation-play-state: paused; }
+
+        .ad-banner-bg-glow {
+            position: absolute; inset: -40%;
+            background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.35), transparent 55%),
+                        radial-gradient(circle at 70% 60%, rgba(59,130,246,0.25), transparent 50%);
+            animation: adGlowMove 6s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes adGlowMove {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+            100% { transform: translate(5%, -5%) scale(1.1); opacity: 1; }
+        }
+
+        .ad-banner-container::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+            animation: adShimmer 3.5s ease-in-out infinite;
+            pointer-events: none; border-radius: inherit;
+        }
+
+        @keyframes adShimmer {
+            0% { transform: translateX(-120%) skewX(-12deg); }
+            55%, 100% { transform: translateX(220%) skewX(-12deg); }
+        }
+
+        .ad-banner-container::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.5), transparent 40%, rgba(59,130,246,0.4), transparent 70%, rgba(139,92,246,0.45));
+            background-size: 250% 250%;
+            animation: adBorderSpin 5s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        @keyframes adBorderSpin {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .ad-banner-sparkles {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+
+        .ad-banner-sparkles span {
+            position: absolute; width: 3px; height: 3px; border-radius: 50%;
+            background: rgba(255,255,255,0.85);
+            box-shadow: 0 0 6px rgba(255,255,255,0.6);
+            animation: adSparkle 4s ease-in-out infinite;
+        }
+
+        .ad-banner-sparkles span:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
+        .ad-banner-sparkles span:nth-child(2) { top: 55%; left: 78%; animation-delay: 0.8s; width: 2px; height: 2px; }
+        .ad-banner-sparkles span:nth-child(3) { top: 72%; left: 25%; animation-delay: 1.6s; }
+        .ad-banner-sparkles span:nth-child(4) { top: 30%; left: 88%; animation-delay: 2.2s; width: 2px; height: 2px; }
+        .ad-banner-sparkles span:nth-child(5) { top: 85%; left: 60%; animation-delay: 3s; }
+
+        @keyframes adSparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+            20% { opacity: 1; transform: scale(1) translateY(-4px); }
+            60% { opacity: 0.6; transform: scale(0.8) translateY(-12px); }
+        }
+
+        .ad-banner-badge {
+            position: relative; z-index: 2;
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 0.8px;
+            text-transform: uppercase; color: #fde68a;
+            background: rgba(245,158,11,0.18);
+            border: 1px solid rgba(245,158,11,0.35);
+            padding: 4px 10px; border-radius: 20px;
+            margin-bottom: 10px;
+            animation: adBadgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes adBadgePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(245,158,11,0); }
+            50% { transform: scale(1.04); box-shadow: 0 0 14px rgba(245,158,11,0.25); }
+        }
+
+        .ad-banner-sliding-text {
+            position: relative; z-index: 1;
+            padding: 2px 0 4px;
+            min-height: 2.75em;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .ad-banner-message {
             display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
+            font-weight: 600; color: #fff; text-align: center;
+            font-size: clamp(0.82rem, 3vw, 0.92rem);
+            line-height: 1.55; padding: 0 8px;
+            word-break: break-word;
+            width: 100%;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.25);
         }
-        .modal-overlay.show { display: flex; }
-        .modal {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            max-width: 420px;
-            width: 90%;
+
+        .ad-banner-message.active {
+            display: block;
+            animation: adMsgIn 0.55s var(--ease-spring) forwards;
         }
-        .modal h3 { margin-bottom: 1rem; font-size: 1.1rem; }
-        .modal-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-        .modal-tab {
-            padding: 0.5rem 1rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.9rem;
+
+        .ad-banner-message.exit {
+            display: block;
+            position: absolute; left: 0; right: 0;
+            animation: adMsgOut 0.35s var(--ease-smooth) forwards;
+            pointer-events: none;
         }
-        .modal-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
-        .modal-panel { display: none; }
-        .modal-panel.active { display: block; }
-        .modal .form-group { margin-bottom: 1rem; }
-        .proxy-result {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid var(--success);
-            border-radius: 0.5rem;
-            font-family: monospace;
-            font-size: 0.9rem;
+
+        @keyframes adMsgIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(3px); }
+            to { opacity: 1; transform: none; filter: none; }
+        }
+
+        @keyframes adMsgOut {
+            from { opacity: 1; transform: none; filter: none; }
+            to { opacity: 0; transform: translateY(-12px) scale(0.96); filter: blur(3px); }
+        }
+
+        .ad-banner-dots {
+            display: flex; justify-content: center; gap: 6px;
+            margin: 8px 0 2px; position: relative; z-index: 2;
+        }
+
+        .ad-banner-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            border: none; padding: 0; cursor: pointer;
+            transition: transform 0.35s var(--ease-spring), background 0.3s, width 0.35s;
+        }
+
+        .ad-banner-dot.active {
+            background: #fff;
+            width: 18px; border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .ad-banner-dot:hover:not(.active) { background: rgba(255,255,255,0.45); transform: scale(1.2); }
+
+        .ad-cta {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 3px; text-align: center; margin-top: 10px; padding: 11px 14px;
+            position: relative; z-index: 2; width: 100%;
+            font-size: clamp(0.75rem, 2.8vw, 0.82rem);
+            color: rgba(255,255,255,0.95); text-decoration: none;
+            background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px; line-height: 1.4;
+            transition: background 0.35s var(--ease-smooth), transform 0.35s var(--ease-spring), box-shadow 0.35s;
+            box-sizing: border-box; overflow: hidden;
+            animation: adCtaPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes adCtaPulse {
+            0%, 100% { box-shadow: 0 0 0 rgba(99,102,241,0), inset 0 1px 0 rgba(255,255,255,0.1); }
+            50% { box-shadow: 0 0 20px rgba(99,102,241,0.25), inset 0 1px 0 rgba(255,255,255,0.15); }
+        }
+
+        .ad-cta-shine {
+            position: absolute; inset: 0;
+            background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.18) 50%, transparent 58%);
+            animation: adCtaShine 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes adCtaShine {
+            0% { transform: translateX(-130%); }
+            40%, 100% { transform: translateX(130%); }
+        }
+
+        .ad-cta-brand {
+            font-weight: 700; color: #fff; font-size: 0.9em;
+            position: relative; z-index: 1;
+        }
+
+        .ad-cta-price {
+            font-weight: 500; opacity: 0.95; position: relative; z-index: 1;
+            background: linear-gradient(90deg, #e0e7ff, #c4b5fd);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .ad-cta-arrow {
+            display: inline-block;
+            animation: adArrowBounce 1.2s ease-in-out infinite;
+        }
+
+        @keyframes adArrowBounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .ad-cta:hover {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.1));
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+        }
+
+        .ad-cta:active { transform: scale(0.98); }
+
+        @media (min-width: 420px) {
+            .ad-cta {
+                flex-direction: row; justify-content: center; gap: 8px;
+            }
+            .ad-cta-brand::after {
+                content: '·'; margin-left: 8px; opacity: 0.5; font-weight: 400;
+            }
+        }
+
+        /* Premium — 4D depth pricing */
+        .premium-proxies-container {
+            max-width: min(1000px, 100%); width: 100%;
+            margin: clamp(2rem, 6vw, 3.75rem) auto 0;
+            padding: 0 var(--space-sm);
+            position: relative;
+        }
+
+        .premium-scene-glow {
+            position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+            width: min(700px, 90vw); height: 400px;
+            background: radial-gradient(ellipse, rgba(99,102,241,0.12), transparent 70%);
+            filter: blur(40px); pointer-events: none;
+            animation: premiumGlowBreath 6s ease-in-out infinite;
+        }
+
+        @keyframes premiumGlowBreath {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+        }
+
+        .premium-header {
+            text-align: center; margin-bottom: 44px;
+            position: relative; z-index: 1;
+        }
+
+        .premium-header-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; color: #a5b4fc;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.28);
+            padding: 6px 14px; border-radius: 20px;
+            margin-bottom: 16px;
+            animation: tagFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes tagFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .premium-header h2 {
+            font-size: clamp(1.35rem, 3.2vw, 2rem); margin-bottom: 12px;
+            line-height: 1.35;
+            background: linear-gradient(135deg, #e0e7ff, var(--indigo), var(--violet), var(--pink), #e0e7ff);
+            background-size: 300% auto;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: premiumTitleShift 10s ease infinite;
+            text-shadow: none;
+        }
+
+        @keyframes premiumTitleShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .premium-header p {
+            color: #94a3b8; font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            max-width: 480px; margin: 0 auto; line-height: 1.6;
+        }
+
+        .premium-plans {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
+            margin-bottom: 44px;
+            perspective: 1400px;
+            position: relative; z-index: 1;
+        }
+
+        .plan-card {
+            --pt-x: 0deg; --pt-y: 0deg; --pt-lift: 0px;
+            width: 100%; max-width: min(290px, 100%); flex: 1 1 260px;
+            position: relative; border-radius: 18px;
+            transform-style: preserve-3d;
+            opacity: 0;
+            transform: perspective(1200px) rotateX(10deg) translateY(36px) scale(0.94);
+            transition: opacity 0.8s var(--ease-out), transform 0.25s var(--ease-smooth), box-shadow 0.4s;
+            cursor: default;
+        }
+
+        .reveal-stagger.visible .plan-card {
+            opacity: 1;
+            transform: perspective(1200px) rotateX(var(--pt-x)) rotateY(var(--pt-y)) translateY(var(--pt-lift)) scale(1);
+            transition: opacity 0.8s var(--ease-out), transform 0.22s var(--ease-smooth), box-shadow 0.4s;
+        }
+
+        .reveal-stagger.visible .plan-card:hover {
+            --pt-lift: -14px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35), 0 0 50px rgba(99,102,241,0.18);
+        }
+
+        .plan-card-glow {
+            position: absolute; inset: -2px; border-radius: inherit;
+            background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(139,92,246,0.2), rgba(236,72,153,0.15));
+            opacity: 0; filter: blur(16px);
+            transition: opacity 0.4s;
+            transform: translateZ(-20px);
+            pointer-events: none;
+        }
+
+        .plan-card:hover .plan-card-glow { opacity: 1; }
+
+        .plan-card-shine {
+            position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+            pointer-events: none; transform: translateZ(1px);
+        }
+
+        .plan-card-shine::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.07) 50%, transparent 58%);
+            transform: translateX(-130%) skewX(-10deg);
+            animation: planShine 5s ease-in-out infinite;
+        }
+
+        @keyframes planShine {
+            0% { transform: translateX(-130%) skewX(-10deg); }
+            35%, 100% { transform: translateX(180%) skewX(-10deg); }
+        }
+
+        .plan-card-border {
+            position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.45), rgba(255,255,255,0.08) 40%, rgba(59,130,246,0.35), rgba(139,92,246,0.4));
+            background-size: 250% 250%;
+            animation: planBorderFlow 6s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transform: translateZ(2px);
+        }
+
+        @keyframes planBorderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .plan-card-inner {
+            position: relative; z-index: 2;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px) saturate(1.3);
+            border-radius: 17px;
+            padding: clamp(1.25rem, 4vw, 1.65rem);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.25);
+            transform-style: preserve-3d;
+            transform: translateZ(20px);
+            transition: transform 0.25s var(--ease-smooth);
+        }
+
+        .plan-card:hover .plan-card-inner {
+            transform: translateZ(36px);
+        }
+
+        .plan-tier-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 14px;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.25);
+            transform: translateZ(24px);
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.15);
+        }
+
+        .plan-card:hover .plan-tier-icon {
+            transform: translateZ(48px) scale(1.08) rotateY(8deg);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+        }
+
+        .plan-name {
+            color: #f1f5f9; font-size: 1.25rem; margin-bottom: 6px;
+            font-weight: 600; transform: translateZ(16px);
+        }
+
+        .plan-price {
+            font-size: 2.1rem; font-weight: 800; margin-bottom: 18px;
+            transform: translateZ(28px);
+            background: linear-gradient(135deg, #fff 30%, #c4b5fd 70%, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: planPriceShimmer 4s ease infinite;
+        }
+
+        @keyframes planPriceShimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .plan-price span {
+            font-size: 0.85rem; opacity: 0.55; font-weight: 400;
+            -webkit-background-clip: unset; background-clip: unset;
+            color: #94a3b8;
+        }
+
+        .plan-features {
+            list-style: none; margin-bottom: 22px;
+            transform: translateZ(12px);
+        }
+
+        .plan-features li {
+            color: #cbd5e1; margin-bottom: 10px; font-size: 0.88rem;
+            padding-left: 22px; position: relative;
+            transition: transform 0.3s var(--ease-smooth), color 0.3s;
+        }
+
+        .plan-features li::before {
+            content: '✓'; position: absolute; left: 0;
+            color: var(--indigo); font-weight: bold;
+            transition: transform 0.3s var(--ease-spring);
+        }
+
+        .plan-card:hover .plan-features li:nth-child(1) { transition-delay: 0.02s; transform: translateX(4px); }
+        .plan-card:hover .plan-features li:nth-child(2) { transition-delay: 0.06s; transform: translateX(4px); }
+        .plan-card:hover .plan-features li:nth-child(3) { transition-delay: 0.1s; transform: translateX(4px); }
+        .plan-card:hover .plan-features li:nth-child(4) { transition-delay: 0.14s; transform: translateX(4px); }
+        .plan-card:hover .plan-features li::before { transform: scale(1.15); }
+
+        .plan-card a { text-decoration: none; display: block; transform: translateZ(32px); }
+
+        .plan-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--indigo), var(--violet));
+            color: #fff; border: none; border-radius: 10px; padding: 13px;
+            font-weight: 600; cursor: pointer; font-family: inherit;
+            position: relative; overflow: hidden;
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+            box-shadow: 0 6px 20px rgba(99,102,241,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .plan-button::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(105deg, transparent 44%, rgba(255,255,255,0.2) 50%, transparent 56%);
+            transform: translateX(-120%);
+            transition: transform 0.55s;
+        }
+
+        .plan-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(99,102,241,0.45);
+        }
+
+        .plan-button:hover::before { transform: translateX(120%); }
+        .plan-button:active { transform: scale(0.97); }
+
+        /* Pro — hero card */
+        .popular-plan { z-index: 2; }
+
+        .reveal-stagger.visible .popular-plan {
+            --pt-lift: -10px;
+            transform: perspective(1200px) rotateX(var(--pt-x)) rotateY(var(--pt-y)) translateY(var(--pt-lift)) scale(1.04);
+        }
+
+        .popular-plan .plan-card-glow { opacity: 0.5; }
+
+        .popular-plan .plan-card-inner {
+            background: rgba(20, 25, 55, 0.82);
+            border-color: rgba(99,102,241,0.25);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 48px rgba(99,102,241,0.2);
+            animation: popularInnerGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes popularInnerGlow {
+            0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 48px rgba(99,102,241,0.2); }
+            50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 22px 60px rgba(139,92,246,0.35); }
+        }
+
+        .popular-plan .plan-tier-icon {
+            background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(139,92,246,0.2));
+            border-color: rgba(139,92,246,0.4);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 4px 16px rgba(99,102,241,0.2); }
+            50% { box-shadow: 0 8px 28px rgba(139,92,246,0.45); }
+        }
+
+        .popular-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%) translateZ(40px);
+            background: linear-gradient(90deg, var(--indigo), var(--violet), var(--pink));
+            background-size: 200% auto;
+            animation: gradText 4s ease infinite;
+            color: #fff; font-size: 10px; font-weight: 700;
+            padding: 5px 16px; border-radius: 20px;
+            letter-spacing: 0.5px; white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+            z-index: 5;
+        }
+
+        .trust-indicators {
+            display: flex; justify-content: center; gap: clamp(16px, 4vw, 40px); flex-wrap: wrap;
+            margin-bottom: 44px; position: relative; z-index: 1;
+        }
+
+        .trust-indicators span {
+            color: #94a3b8; font-size: 0.88rem;
+            padding: 8px 16px; border-radius: 24px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.35s var(--ease-spring), border-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .trust-indicators span:hover {
+            transform: translateY(-3px);
+            color: #e2e8f0;
+            border-color: rgba(99,102,241,0.3);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.1);
+        }
+
+        .testimonials {
+            background: rgba(30,41,59,0.5); border-radius: 12px; padding: 30px;
+            margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.05); text-align: center;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s;
+        }
+
+        .testimonials:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .ocean-built-label {
+            display: inline-block; font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 1.2px; text-transform: uppercase;
+            color: #a5b4fc; margin-bottom: 12px;
+            padding: 5px 14px; border-radius: 20px;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+
+        .ocean-built-label a { color: #c4b5fd; text-decoration: none; }
+        .ocean-built-label a:hover { text-decoration: underline; }
+
+        .testimonial-built {
+            font-size: 0.88rem; color: #94a3b8; line-height: 1.65;
+        }
+
+        .testimonial-built strong { color: #e2e8f0; font-weight: 600; }
+        .testimonial-built a { color: var(--violet); text-decoration: none; }
+        .testimonial-built a:hover { text-decoration: underline; }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 12px; padding: 40px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s;
+            position: relative; overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(99,102,241,0.12), transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(99,102,241,0.12);
+        }
+
+        .cta-section h3 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
+        .cta-section p { color: #b4b4b4; margin-bottom: 20px; }
+
+        .cta-button {
+            background: linear-gradient(90deg, var(--indigo), var(--violet));
+            color: #fff; border: none; border-radius: 6px; padding: 14px 28px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit;
+            display: inline-flex; align-items: center; gap: 10px;
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+            box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+        }
+
+        .cta-button:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 28px rgba(99,102,241,0.4); }
+        .cta-button:active { transform: scale(0.98); }
+
+        footer {
+            text-align: center; padding: var(--space-md); color: var(--muted); font-size: 0.8rem;
+            width: 100%; position: relative; z-index: 1;
+            animation: fadeUp 1s var(--ease-out) 0.5s forwards; opacity: 0;
+        }
+        footer a { color: var(--violet); text-decoration: none; }
+
+        /* SEO content section */
+        .seo-section {
+            width: 100%; max-width: min(720px, 100%);
+            margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+            padding: 0 var(--space-sm);
+            position: relative; z-index: 1;
+        }
+
+        .seo-inner {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .seo-inner h2 {
+            font-size: clamp(1.1rem, 3vw, 1.35rem);
+            color: #e2e8f0; margin-bottom: 12px; font-weight: 600;
+        }
+
+        .seo-inner > p {
+            color: #94a3b8; font-size: 0.88rem; line-height: 1.75; margin-bottom: 20px;
+        }
+
+        .seo-inner code {
+            font-family: 'Courier New', monospace; font-size: 0.82em;
+            background: rgba(99,102,241,0.12); padding: 2px 6px; border-radius: 4px;
+            color: #c4b5fd;
+        }
+
+        .seo-inner h3 {
+            font-size: 0.95rem; color: #cbd5e1; margin-bottom: 14px; font-weight: 600;
+        }
+
+        .seo-faq { display: flex; flex-direction: column; gap: 8px; }
+
+        .seo-faq details {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .seo-faq summary {
+            padding: 12px 14px; cursor: pointer;
+            font-size: 0.84rem; font-weight: 500; color: #e2e8f0;
+            list-style: none; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .seo-faq summary::-webkit-details-marker { display: none; }
+
+        .seo-faq summary::after {
+            content: '+'; color: var(--indigo); font-size: 1.1rem; font-weight: 400;
+            transition: transform 0.25s;
+        }
+
+        .seo-faq details[open] summary::after { transform: rotate(45deg); }
+
+        .seo-faq details p {
+            padding: 0 14px 12px; font-size: 0.82rem;
+            color: #94a3b8; line-height: 1.65;
+        }
+
+        .seo-tagline {
+            text-align: center; font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+            color: #64748b; margin: -8px 0 var(--space-md);
+            position: relative; z-index: 2; line-height: 1.5;
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+
+        /* ── Responsive: mobile, tablet, zoom-friendly ── */
+        @media (max-width: 600px) {
+            .title { animation: none; }
+            .protocol-row { grid-template-columns: repeat(2, 1fr); }
+            .seg-control button { min-height: 42px; font-size: 0.74rem; }
+            .target-preview { flex-wrap: wrap; gap: 10px; }
+            .target-status-badge { align-self: flex-start; }
+            .site-item-body { flex-direction: column; align-items: flex-start; gap: 2px; }
+            .site-item-domain { max-width: 100%; white-space: normal; word-break: break-all; }
+            .site-list { max-height: min(160px, 32vh); }
+            .more-panel.open { padding: 12px; margin-top: 10px; }
+            .options-section { margin-bottom: 12px; }
+            .popup-actions { flex-direction: row; }
+            .result-popup-inner { padding: 16px; }
+            .detail-table-label { min-width: 64px; font-size: 0.75rem; }
+            .detail-table-value { font-size: 0.75rem; }
+            .bulk-head { flex-direction: column; align-items: stretch; }
+            .bulk-stats { flex-wrap: wrap; justify-content: center; }
+            .bulk-item { flex-wrap: wrap; gap: 6px; }
+            .bulk-proxy { white-space: normal; word-break: break-all; }
+            .cta-section { padding: clamp(1.25rem, 5vw, 2.5rem); }
+            .testimonials { padding: clamp(1rem, 4vw, 1.875rem); }
+            .ad-banner-container { padding: 14px 12px 12px; animation: adFloat 0.9s var(--ease-out) 0.2s forwards, adBgShift 8s ease infinite, adGlowPulse 3.5s 1.2s ease-in-out infinite; }
+            .ad-banner-container:hover { transform: translateY(-3px) scale(1.01); }
+            .ad-banner-badge { font-size: 0.58rem; padding: 3px 8px; margin-bottom: 8px; }
+            .ad-banner-sparkles span:nth-child(4),
+            .ad-banner-sparkles span:nth-child(5) { display: none; }
+            .ad-banner-sliding-text { padding: 6px 0 8px; }
+            .ad-banner-message { font-size: 0.82rem; line-height: 1.6; padding: 0 4px; }
+            .ad-cta { margin-top: 8px; padding: 11px 10px; }
+            .app-container.more-options-open .ad-banner-container,
+            .app-container.more-options-open .premium-proxies-container {
+                display: none;
+            }
+            .bg-orb.o3, .bg-orb.o4 { display: none; }
+            .bg-grid-floor { opacity: 0.4; }
+            .card-container { transform: none !important; }
+            .card-container::before { animation: none; }
+            .plan-card { transform: none !important; }
+            .reveal-stagger.visible .plan-card { transform: none !important; }
+            .reveal-stagger.visible .popular-plan { --pt-lift: 0px; transform: none !important; }
+            .popular-plan .plan-card-inner { animation: none; }
+            .plan-card-inner { transform: none !important; backdrop-filter: blur(12px); }
+            .plan-card:hover .plan-card-inner { transform: none !important; }
+        }
+
+        @media (max-width: 768px) {
+            .premium-plans { flex-direction: column; align-items: stretch; perspective: none; }
+            .plan-card { max-width: 100%; }
+            .reveal-stagger.visible .popular-plan { --pt-lift: 0px; transform: perspective(1200px) rotateX(var(--pt-x)) rotateY(var(--pt-y)) translateY(var(--pt-lift)) scale(1); }
+            .trust-indicators { flex-direction: column; align-items: center; gap: 12px; }
+            .premium-header-tag { animation: none; }
+        }
+
+        @media (max-width: 380px) {
+            .title { font-size: clamp(1.2rem, 7vw, 1.5rem); }
+            .loader-title { font-size: 1.1rem; }
+            .loader-step { font-size: 0.8rem; padding: 0 8px; }
+            .options-section-header .hint { display: block; margin-left: 0; margin-top: 2px; }
+        }
+
+        /* High zoom / narrow viewport — prevent horizontal scroll */
+        @media (max-width: 320px) {
+            .app-container { padding-left: 10px; padding-right: 10px; }
+            .card-content { padding-left: 14px; padding-right: 14px; }
+        }
+
+        /* Large screens — comfortable max width */
+        @media (min-width: 1200px) {
+            .app-container { padding-top: 3.5rem; }
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <span class="badge">Free Tool</span>
-            <h1>One-Click Proxy Setup</h1>
-            <p class="subtitle">1. IP, Username, Password dalo → 2. Connect → 3. Popup me Proxy User/Pass → 4. Auto OS + Script</p>
-            <div class="features">
-                <div class="feature"><span>🐧</span> Ubuntu</div>
-                <div class="feature"><span>🐧</span> Debian</div>
-                <div class="feature"><span>🐧</span> CentOS</div>
-                <div class="feature"><span>⚡</span> One-Click Connect</div>
-            </div>
-        </header>
+    <div class="bg-scene" aria-hidden="true">
+        <div class="bg-nebula"></div>
+        <div class="bg-aurora"></div>
+        <div class="bg-grid-floor"></div>
+        <div class="bg-orbs">
+            <div class="bg-orb o1"></div>
+            <div class="bg-orb o2"></div>
+            <div class="bg-orb o3"></div>
+            <div class="bg-orb o4"></div>
+        </div>
+        <div class="bg-stars-layer"></div>
+        <div class="bg-shooting-star s1"></div>
+        <div class="bg-shooting-star s2"></div>
+        <div class="bg-vignette"></div>
+    </div>
+    <main id="main-content">
+    <div class="app-container">
+        <div class="card-container">
+            <div class="card-content">
+                <div class="floating-particles">
+                    <div class="particle p1"></div><div class="particle p2"></div><div class="particle p3"></div>
+                    <div class="particle p4"></div><div class="particle p5"></div><div class="particle p6"></div>
+                </div>
 
-        <div class="steps">
-            <div class="step"><span class="step-num">1</span> Credentials</div>
-            <div class="step"><span class="step-num">2</span> Connect</div>
-            <div class="step"><span class="step-num">3</span> Run Commands</div>
+                <h1 class="title">
+                    <span class="title-word">Proxy</span><span class="title-word title-word-2">Checker</span>
+                </h1>
+                <p class="seo-tagline">Free online proxy checker — test HTTP, HTTPS, SOCKS4 &amp; SOCKS5 instantly</p>
+
+                <div class="form-container">
+                    <div class="input-container" id="singleWrap">
+                        <input type="text" class="input" id="singleProxy" placeholder="ip:port:username:password" required>
+                        <div class="input-focus-effect"></div>
+                    </div>
+                    <textarea id="bulkProxies" placeholder="One proxy per line (max 500)"></textarea>
+
+                    <button class="button" id="checkBtn" type="button">
+                        <span id="checkBtnText">Check Proxy</span>
+                        <span class="button-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button class="more-toggle" id="moreToggle" type="button">
+                        More Options
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+
+                    <div class="more-panel" id="morePanel">
+
+                        <div class="options-section">
+                            <div class="options-section-header">Check Type</div>
+                            <div class="seg-control mode-row">
+                                <button class="active" data-mode="single">Single Proxy</button>
+                                <button data-mode="bulk">Bulk Check</button>
+                            </div>
+                        </div>
+
+                        <div class="options-section">
+                            <div class="options-section-header">Check Mode</div>
+                            <div class="seg-control" id="checkModeRow">
+                                <button class="active" data-check-mode="website">Website Test</button>
+                                <button data-check-mode="basic">IP Lookup</button>
+                            </div>
+                        </div>
+
+                        <div class="target-preview" id="targetPreview">
+                            <div class="target-preview-info">
+                                <div class="target-preview-label">Selected Target</div>
+                                <div class="target-preview-name" id="targetName">IRCTC</div>
+                                <div class="target-preview-url" id="targetUrl">http://www.irctc.co.in</div>
+                            </div>
+                            <div class="target-status-badge">Ready</div>
+                        </div>
+
+                        <div class="options-section" id="websiteSection">
+                            <div class="options-section-header">Target Website</div>
+                            <div class="site-list-wrap" id="siteListWrap">
+                                <div class="site-list" id="websiteGrid"></div>
+                            </div>
+                            <div class="site-list-hint">Scroll for more websites ↓</div>
+                            <div id="customUrlWrap">
+                                <input type="text" class="input" id="customUrl" placeholder="https://example.com">
+                            </div>
+                        </div>
+
+                        <div class="options-section">
+                            <div class="options-section-header">Protocol<span class="hint">3128 = HTTP</span></div>
+                            <div class="protocol-row" id="protocolRow">
+                                <button class="protocol-btn active" data-protocol="http">HTTP</button>
+                                <button class="protocol-btn" data-protocol="https">HTTPS</button>
+                                <button class="protocol-btn" data-protocol="socks4">SOCKS4</button>
+                                <button class="protocol-btn" data-protocol="socks5">SOCKS5</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer"><div class="pulse-circle"></div></div>
         </div>
 
-        <div class="main-grid">
-            <div class="card">
-                <div class="card-header">Server Credentials</div>
-                <div class="form-body">
-                    <div class="sessions">
-                        <label>📋 Saved Sessions (PuTTY style)</label>
-                        <div class="session-row">
-                            <select id="sessionSelect">
-                                <option value="">-- Select saved server --</option>
-                            </select>
-                            <button class="btn-small" id="loadBtn" title="Load & Connect">Load & Connect</button>
-                            <button class="btn-small" id="saveBtn" title="Save current">Save</button>
-                            <button class="btn-small" id="delBtn" title="Delete">Del</button>
+        <!-- Bulk results -->
+        <div class="bulk-results" id="bulkResults">
+            <div class="bulk-head">
+                <div class="bulk-stats">
+                    <span class="ok">✓ <span id="statLive">0</span> Working</span>
+                    <span class="bad">✗ <span id="statDead">0</span> Failed</span>
+                    <span style="color:var(--muted)">⚡ <span id="statSpeed">—</span></span>
+                </div>
+                <div class="bulk-actions">
+                    <button id="copyLiveBtn">Copy Live</button>
+                    <button id="exportBtn">Export</button>
+                </div>
+            </div>
+            <div class="bulk-list" id="bulkList"></div>
+        </div>
+
+        <!-- Full-screen loader -->
+        <div class="loader-overlay" id="loaderOverlay">
+            <div class="loader-scene">
+                <div class="loader-orbit">
+                    <div class="orbit-ring r1"></div>
+                    <div class="orbit-ring r2"></div>
+                    <div class="orbit-ring r3"></div>
+                    <div class="loader-core">🌐</div>
+                </div>
+                <div class="loader-title">Checking Proxy</div>
+                <div class="loader-step" id="loaderStep">Connecting to proxy...</div>
+                <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+                <div class="loader-dots"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+
+        <!-- Single result popup -->
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="result-popup" id="resultPopup">
+                <div class="popup-glow"></div>
+                <div class="popup-particles" id="popupParticles"></div>
+                <button class="popup-close-x" id="popupCloseX" type="button">✕</button>
+                <div class="result-popup-inner">
+                    <div class="popup-header">
+                        <div class="result-icon-wrap success" id="popupIconWrap">
+                            <div class="result-icon success" id="popupIcon">✓</div>
+                        </div>
+                        <div class="popup-header-text">
+                            <div class="result-subtitle success" id="popupSubtitle">Proxy is working!</div>
+                            <div class="popup-latency" id="popupLatency"></div>
                         </div>
                     </div>
-                    <div class="quick-paste">
-                        <label>IP:Username:Password paste karo</label>
-                        <input type="text" id="quickPaste" placeholder="192.168.1.1:root:yourpassword">
+                    <div class="detail-table" id="popupDetails"></div>
+                    <div class="result-proxy" id="popupProxy"></div>
+                    <div class="popup-actions">
+                        <button class="popup-btn primary" id="popupCopy">Copy Proxy</button>
+                        <button class="popup-btn secondary" id="popupClose">Close</button>
                     </div>
-                    <div class="divider"><span>Or enter manually</span></div>
-                    <div class="form-group">
-                        <label>Server IP Address</label>
-                        <input type="text" id="serverIP" placeholder="Enter your VPS IP">
-                    </div>
-                    <div class="form-group">
-                        <label>SSH Username</label>
-                        <input type="text" id="sshUser" placeholder="root">
-                    </div>
-                    <div class="form-group">
-                        <label>SSH Password</label>
-                        <input type="password" id="sshPass" placeholder="••••••••">
-                    </div>
-                    <button class="btn-connect" id="connectBtn">Connect to Linux</button>
-                    <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;">
-                        <button class="btn-small" id="sendPassBtn" title="Sudo ke liye password bhejo">Send Password</button>
-                        <button class="btn-small" id="setupProxyBtn" title="Full install (fresh server)">Full Install</button>
-                    </div>
-                    <p class="status" id="status"></p>
-                </div>
-            </div>
-
-            <div class="card terminal">
-                <div class="terminal-header">
-                    <div class="terminal-dots"><span></span><span></span><span></span></div>
-                    <span>SSH Terminal</span>
-                    <span id="detectedOS" style="margin-left:auto;color:var(--accent);font-size:0.8rem;"></span>
-                </div>
-                <div class="terminal-body" id="terminalContainer">
-                    <div class="terminal-placeholder" id="placeholder">Enter credentials and click Connect. Real SSH terminal will appear here.</div>
-                    <div id="xterm" style="display:none; height:100%;"></div>
                 </div>
             </div>
         </div>
 
-        <div id="modalOverlay" class="modal-overlay">
-            <div class="modal">
-                <h3>Proxy Username & Password (IP:3128 ke liye)</h3>
-                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Yeh credentials proxy use karte waqt lagenge. Select karo:</p>
-                <div class="modal-tabs">
-                    <div class="modal-tab active" data-tab="custom">Custom</div>
-                    <div class="modal-tab" data-tab="random">Random</div>
-                    <div class="modal-tab" data-tab="otp">OTP</div>
-                </div>
-                <div id="panelCustom" class="modal-panel active">
-                    <div class="form-group">
-                        <label>Proxy Username</label>
-                        <input type="text" id="proxyUser" placeholder="username">
-                    </div>
-                    <div class="form-group">
-                        <label>Proxy Password</label>
-                        <input type="text" id="proxyPass" placeholder="password">
-                    </div>
-                </div>
-                <div id="panelRandom" class="modal-panel">
-                    <button class="btn-small" id="genRandomBtn">Generate Random</button>
-                    <div class="form-group" style="margin-top:0.75rem;">
-                        <label>Generated:</label>
-                        <input type="text" id="randomResult" readonly placeholder="Click Generate">
-                    </div>
-                </div>
-                <div id="panelOTP" class="modal-panel">
-                    <button class="btn-small" id="genOTPBtn">Generate OTP</button>
-                    <div class="form-group" style="margin-top:0.75rem;">
-                        <label>OTP (6 digit) - Username: proxy, Password: OTP</label>
-                        <input type="text" id="otpResult" readonly placeholder="Click Generate">
-                    </div>
-                </div>
-                <div style="display:flex;gap:0.5rem;margin-top:1rem;">
-                    <button class="btn-connect" id="modalOkBtn" style="flex:1;">OK - Connect</button>
-                    <button class="btn-small" id="modalCancelBtn">Cancel</button>
-                </div>
+        <div class="ad-banner-container">
+            <div class="ad-banner-bg-glow"></div>
+            <div class="ad-banner-sparkles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
             </div>
+            <div class="ad-banner-badge">✨ Premium Deal</div>
+            <div class="ad-banner-sliding-text">
+                <div class="ad-banner-message active">Premium proxies at unbeatable prices!</div>
+                <div class="ad-banner-message">High-speed, reliable connections guaranteed.</div>
+                <div class="ad-banner-message">Maximum anonymity for all your browsing needs.</div>
+                <div class="ad-banner-message">Perfect for business and personal use.</div>
+            </div>
+            <div class="ad-banner-dots" id="adBannerDots">
+                <button type="button" class="ad-banner-dot active" aria-label="Message 1"></button>
+                <button type="button" class="ad-banner-dot" aria-label="Message 2"></button>
+                <button type="button" class="ad-banner-dot" aria-label="Message 3"></button>
+                <button type="button" class="ad-banner-dot" aria-label="Message 4"></button>
+            </div>
+            <a href="https://oceanlinux.com" target="_blank" rel="noopener" class="ad-cta">
+                <span class="ad-cta-shine"></span>
+                <span class="ad-cta-brand">OceanLinux</span>
+                <span class="ad-cta-price">From ₹599/month <span class="ad-cta-arrow">→</span></span>
+            </a>
         </div>
 
-        <div id="proxyResultBox" class="info-box" style="display:none;">
-            <h3>✓ Proxy Ready</h3>
-            <div class="proxy-result" id="proxyResultText"></div>
-            <div style="margin-top:0.75rem;display:flex;gap:0.5rem;align-items:center;">
-                <input type="text" id="proxyFormatInput" readonly style="flex:1;padding:0.5rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:monospace;">
-                <button class="btn-small" id="copyProxyBtn">Copy</button>
+        <div class="premium-proxies-container reveal">
+            <div class="premium-scene-glow" aria-hidden="true"></div>
+            <div class="premium-header">
+                <div class="premium-header-tag">🐧 Pure Linux Powered</div>
+                <h2>OceanLinux – Affordable, Powerful, and Built on Pure Linux</h2>
+                <p>High-speed, reliable, and secure proxies for all your needs</p>
             </div>
-        </div>
-        <div class="info-box">
-            <h3>Flow</h3>
-            <ul>
-                <li>1. IP, Username, Password dalo → Connect click</li>
-                <li>2. Popup aayega: Custom / Random / OTP se proxy user:pass banao</li>
-                <li>3. OK → Auto connect → Auto OS select → Auto script (Ubuntu/Debian/CentOS)</li>
-                <li>4. Proxy = IP:3128 | Username | Password (popup wale)</li>
-            </ul>
+            <div class="premium-plans reveal-stagger">
+                <div class="plan-card" data-plan="basic">
+                    <div class="plan-card-glow"></div>
+                    <div class="plan-card-border"></div>
+                    <div class="plan-card-shine"></div>
+                    <div class="plan-card-inner">
+                        <div class="plan-tier-icon">🚀</div>
+                        <h3 class="plan-name">Basic</h3>
+                        <div class="plan-price">₹599<span>/month</span></div>
+                        <ul class="plan-features"><li>2 vCPU</li><li>4GB RAM</li><li>20GB NVMe SSD</li></ul>
+                        <a href="https://oceanlinux.com" target="_blank" rel="noopener"><button class="plan-button">Select Plan</button></a>
+                    </div>
+                </div>
+                <div class="plan-card popular-plan" data-plan="pro">
+                    <div class="plan-card-glow"></div>
+                    <div class="plan-card-border"></div>
+                    <div class="plan-card-shine"></div>
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-card-inner">
+                        <div class="plan-tier-icon">⚡</div>
+                        <h3 class="plan-name">Pro</h3>
+                        <div class="plan-price">₹899<span>/month</span></div>
+                        <ul class="plan-features"><li>4 vCPU</li><li>8GB RAM</li><li>40GB NVMe SSD</li><li>2TB Transfer</li></ul>
+                        <a href="https://oceanlinux.com" target="_blank" rel="noopener"><button class="plan-button">Select Plan</button></a>
+                    </div>
+                </div>
+                <div class="plan-card" data-plan="enterprise">
+                    <div class="plan-card-glow"></div>
+                    <div class="plan-card-border"></div>
+                    <div class="plan-card-shine"></div>
+                    <div class="plan-card-inner">
+                        <div class="plan-tier-icon">👑</div>
+                        <h3 class="plan-name">Enterprise</h3>
+                        <div class="plan-price">₹1299<span>/month</span></div>
+                        <ul class="plan-features"><li>8 vCPU</li><li>16GB RAM</li><li>80GB NVMe SSD</li><li>4TB Transfer</li></ul>
+                        <a href="https://oceanlinux.com" target="_blank" rel="noopener"><button class="plan-button">Select Plan</button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="trust-indicators reveal">
+                <span>✅ 100% Satisfaction</span>
+                <span>🔒 Secure & Private</span>
+                <span>🛟 24/7 Support</span>
+            </div>
+            <div class="testimonials reveal">
+                <div class="ocean-built-label">Built by <a href="https://oceanlinux.com" target="_blank" rel="noopener">OceanLinux</a></div>
+                <p class="testimonial-built">ProxyChecker is a free proxy testing tool — designed, built, and maintained by <strong>OceanLinux</strong>. Premium proxy servers available at <a href="https://oceanlinux.com" target="_blank" rel="noopener">oceanlinux.com</a></p>
+            </div>
+            <div class="cta-section reveal">
+                <h3>Ready to upgrade your proxy experience?</h3>
+                <p>Join thousands of satisfied customers today.</p>
+                <a href="https://oceanlinux.com" target="_blank" rel="noopener">
+                    <button class="cta-button">Get Premium Proxies
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    </button>
+                </a>
+            </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <section class="seo-section reveal" id="about-proxy-checker" aria-labelledby="seo-heading">
+        <div class="seo-inner">
+            <h2 id="seo-heading">Free Online Proxy Checker — Test Your Proxy Instantly</h2>
+            <p>
+                <strong>ProxyChecker</strong> is a fast, free <strong>proxy checker online</strong> tool that lets you
+                <strong>check proxy</strong> servers in seconds. Whether you need an <strong>HTTP proxy checker</strong>,
+                <strong>SOCKS5 checker</strong>, or <strong>bulk proxy test</strong> — paste your proxy in
+                <code>ip:port:user:pass</code> format and get live results with exit IP, city, country, latency, and website access status.
+                Perfect for testing proxies on IRCTC, Google, and 10+ popular sites. No download, no signup — just open and test.
+            </p>
+            <h3>Proxy Checker FAQ</h3>
+            <div class="seo-faq">
+                <details>
+                    <summary>What is a proxy checker?</summary>
+                    <p>A proxy checker is a tool that verifies if a proxy server is working. It tests connectivity, shows the exit IP and location, measures latency, and checks whether the proxy can access websites you need.</p>
+                </details>
+                <details>
+                    <summary>How do I check if my proxy is working?</summary>
+                    <p>Enter your proxy as ip:port:username:password, pick your protocol (HTTP, HTTPS, SOCKS4, or SOCKS5), select a target website, and click Check Proxy. You'll see Working, Blocked, or Not Working status with full IP details.</p>
+                </details>
+                <details>
+                    <summary>Does this proxychecker support SOCKS5 and bulk checking?</summary>
+                    <p>Yes. ProxyChecker supports HTTP, HTTPS, SOCKS4, and SOCKS5. Use Bulk Check in More Options to test up to 500 proxies at once with export and copy-live features.</p>
+                </details>
+                <details>
+                    <summary>Can I test proxies for IRCTC and other websites?</summary>
+                    <p>Yes. Choose Website Test mode and select IRCTC, Google, YouTube, Amazon, Flipkart, or enter a custom URL. The checker verifies if your proxy can reach that site.</p>
+                </details>
+                <details>
+                    <summary>Is ProxyChecker free?</summary>
+                    <p>Completely free. ProxyChecker is built and maintained by OceanLinux. Premium proxy servers are available at oceanlinux.com if you need dedicated IPs.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>ProxyChecker — Free online proxy checker · Website built by <a href="https://oceanlinux.com" target="_blank" rel="noopener">OceanLinux</a></footer>
+
     <script>
-        const quickPaste = document.getElementById('quickPaste');
-        const serverIP = document.getElementById('serverIP');
-        const sshUser = document.getElementById('sshUser');
-        const sshPass = document.getElementById('sshPass');
-        const connectBtn = document.getElementById('connectBtn');
-        const statusEl = document.getElementById('status');
-        const placeholder = document.getElementById('placeholder');
-        const xtermDiv = document.getElementById('xterm');
-        const sessionSelect = document.getElementById('sessionSelect');
-        const loadBtn = document.getElementById('loadBtn');
-        const saveBtn = document.getElementById('saveBtn');
-        const delBtn = document.getElementById('delBtn');
-        const sendPassBtn = document.getElementById('sendPassBtn');
-        const setupProxyBtn = document.getElementById('setupProxyBtn');
-        const detectedOS = document.getElementById('detectedOS');
+        let protocol = 'http', mode = 'single', checkMode = 'website', websiteId = 'irctc';
+        let websites = [], results = [], checking = false, lastProxy = '';
 
-        const SESSIONS_KEY = 'ssh_sessions';
-        function getSessions() {
-            try {
-                return JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]');
-            } catch (e) { return []; }
-        }
-        function saveSessions(arr) {
-            localStorage.setItem(SESSIONS_KEY, JSON.stringify(arr));
-        }
-        function renderSessions() {
-            const sessions = getSessions();
-            sessionSelect.innerHTML = '<option value="">-- Select saved server --</option>';
-            sessions.forEach((s, i) => {
-                const opt = document.createElement('option');
-                opt.value = i;
-                opt.textContent = s.name + ' (' + s.ip + ')';
-                sessionSelect.appendChild(opt);
-            });
-        }
-        loadBtn.onclick = () => {
-            const i = sessionSelect.value;
-            if (i === '') return;
-            const sessions = getSessions();
-            const s = sessions[parseInt(i)];
-            if (s) {
-                serverIP.value = s.ip; sshUser.value = s.user; sshPass.value = s.pass || '';
-                setStatus('Loaded: ' + s.name);
-                connect();
-            }
-        };
-        saveBtn.onclick = () => {
-            const ip = serverIP.value.trim();
-            const user = sshUser.value.trim();
-            if (!ip || !user) { setStatus('Enter IP & Username first', 'error'); return; }
-            const name = prompt('Session name?', 'Ubuntu Server') || 'Server';
-            const sessions = getSessions();
-            sessions.push({ name, ip, user, pass: sshPass.value });
-            saveSessions(sessions);
-            renderSessions();
-            setStatus('Saved: ' + name, 'connected');
-        };
-        delBtn.onclick = () => {
-            const i = sessionSelect.value;
-            if (i === '') { setStatus('Select session to delete', 'error'); return; }
-            const sessions = getSessions().filter((_, idx) => idx != i);
-            saveSessions(sessions);
-            renderSessions();
-            setStatus('Deleted');
-        };
-        renderSessions();
-
-        let proxyCreds = { user: '', pass: '' };
-        const modalOverlay = document.getElementById('modalOverlay');
-        const proxyUser = document.getElementById('proxyUser');
-        const proxyPass = document.getElementById('proxyPass');
-        const randomResult = document.getElementById('randomResult');
-        const otpResult = document.getElementById('otpResult');
-        const proxyResultBox = document.getElementById('proxyResultBox');
-        const proxyResultText = document.getElementById('proxyResultText');
-
-        document.querySelectorAll('.modal-tab').forEach(tab => {
-            tab.onclick = () => {
-                document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById('panel' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1)).classList.add('active');
-            };
-        });
-        document.getElementById('genRandomBtn').onclick = () => {
-            const u = 'user' + Math.random().toString(36).slice(2, 8);
-            const p = Math.random().toString(36).slice(2, 12);
-            randomResult.value = u + ':' + p;
-            proxyUser.value = u;
-            proxyPass.value = p;
-        };
-        document.getElementById('genOTPBtn').onclick = () => {
-            const otp = String(Math.floor(100000 + Math.random() * 900000));
-            otpResult.value = otp;
-            proxyUser.value = 'proxy';
-            proxyPass.value = otp;
-        };
-        document.getElementById('modalCancelBtn').onclick = () => {
-            modalOverlay.classList.remove('show');
-            connectBtn.disabled = false;
+        const els = {
+            singleProxy: document.getElementById('singleProxy'),
+            bulkProxies: document.getElementById('bulkProxies'),
+            singleWrap: document.getElementById('singleWrap'),
+            checkBtn: document.getElementById('checkBtn'),
+            checkBtnText: document.getElementById('checkBtnText'),
+            moreToggle: document.getElementById('moreToggle'),
+            morePanel: document.getElementById('morePanel'),
+            websiteGrid: document.getElementById('websiteGrid'),
+            siteListWrap: document.getElementById('siteListWrap'),
+            websiteSection: document.getElementById('websiteSection'),
+            customUrlWrap: document.getElementById('customUrlWrap'),
+            customUrl: document.getElementById('customUrl'),
+            targetName: document.getElementById('targetName'),
+            targetUrl: document.getElementById('targetUrl'),
+            targetPreview: document.getElementById('targetPreview'),
+            bulkResults: document.getElementById('bulkResults'),
+            bulkList: document.getElementById('bulkList'),
+            statLive: document.getElementById('statLive'),
+            statDead: document.getElementById('statDead'),
+            statSpeed: document.getElementById('statSpeed'),
+            copyLiveBtn: document.getElementById('copyLiveBtn'),
+            exportBtn: document.getElementById('exportBtn'),
+            popupOverlay: document.getElementById('popupOverlay'),
+            resultPopup: document.getElementById('resultPopup'),
+            popupParticles: document.getElementById('popupParticles'),
+            popupIconWrap: document.getElementById('popupIconWrap'),
+            popupIcon: document.getElementById('popupIcon'),
+            popupLatency: document.getElementById('popupLatency'),
+            popupSubtitle: document.getElementById('popupSubtitle'),
+            popupDetails: document.getElementById('popupDetails'),
+            popupProxy: document.getElementById('popupProxy'),
+            popupCopy: document.getElementById('popupCopy'),
+            popupClose: document.getElementById('popupClose'),
+            popupCloseX: document.getElementById('popupCloseX'),
+            loaderOverlay: document.getElementById('loaderOverlay'),
+            loaderStep: document.getElementById('loaderStep'),
+            loaderBarFill: document.getElementById('loaderBarFill'),
         };
 
-        let autoConnectTimer = null;
-        quickPaste.addEventListener('input', function() {
-            const v = this.value.trim();
-            if (v.includes(':') && v.split(':').length >= 3) {
-                const p = v.split(':');
-                serverIP.value = p[0].trim();
-                sshUser.value = p[1].trim();
-                sshPass.value = p.slice(2).join(':').trim();
-            }
-        });
-        [quickPaste, serverIP, sshUser, sshPass].forEach(el => {
-            el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && serverIP.value.trim() && sshUser.value.trim() && sshPass.value) showProxyPopup();
-            });
-        });
+        (function adBanner() {
+            const msgs = document.querySelectorAll('.ad-banner-message');
+            const dots = document.querySelectorAll('.ad-banner-dot');
+            const banner = document.querySelector('.ad-banner-container');
+            let i = 0, timer = null, paused = false;
 
-        let term = null;
-        let fitAddon = null;
-        let activeWs = null;
-
-        function setStatus(msg, type = '') {
-            statusEl.textContent = msg;
-            statusEl.className = 'status ' + type;
-        }
-
-        function initTerminal() {
-            if (term) return;
-            placeholder.style.display = 'none';
-            xtermDiv.style.display = 'block';
-            xtermDiv.style.height = '320px';
-            term = new Terminal({
-                cursorBlink: true,
-                theme: { background: '#0d0d0f', foreground: '#e4e4e7' },
-                fontFamily: 'JetBrains Mono, monospace',
-                fontSize: 14
-            });
-            fitAddon = new FitAddon.FitAddon();
-            term.loadAddon(fitAddon);
-            term.open(xtermDiv);
-            fitAddon.fit();
-        }
-
-        function connect(tryPort) {
-            const ip = serverIP.value.trim();
-            const user = sshUser.value.trim();
-            const pass = sshPass.value;
-            const currentPort = tryPort || 22;
-
-            if (!ip || !user || !pass) {
-                setStatus('❌ Fill IP, Username, Password', 'error');
-                return;
+            function goTo(idx) {
+                if (idx === i || !msgs[idx]) return;
+                msgs[i].classList.remove('active');
+                msgs[i].classList.add('exit');
+                dots[i]?.classList.remove('active');
+                const prev = i;
+                i = idx;
+                setTimeout(() => {
+                    msgs[prev].classList.remove('exit');
+                    msgs[i].classList.add('active');
+                    dots[i]?.classList.add('active');
+                }, 320);
             }
 
-            setStatus(currentPort === 22 ? 'Connecting (22)...' : 'Trying 3052...');
-            connectBtn.disabled = true;
+            function next() {
+                goTo((i + 1) % msgs.length);
+            }
 
-            const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const ws = new WebSocket(`${wsProto}//${location.host}`);
-            activeWs = ws;
+            function startTimer() {
+                clearInterval(timer);
+                timer = setInterval(() => { if (!paused) next(); }, 4000);
+            }
 
-            ws.onopen = () => {
-                initTerminal();
-                term.clear();
-                if (!term._inputBound) {
-                    term._inputBound = true;
-                    term.onData((d) => {
-                        if (activeWs && activeWs.readyState === 1) activeWs.send(JSON.stringify({ type: 'input', data: d }));
+            dots.forEach((dot, idx) => {
+                dot.onclick = (e) => { e.preventDefault(); goTo(idx); startTimer(); };
+            });
+
+            if (banner) {
+                banner.addEventListener('mouseenter', () => { paused = true; });
+                banner.addEventListener('mouseleave', () => { paused = false; });
+            }
+
+            startTimer();
+        })();
+
+        (function init3DEffects() {
+            const scene = document.querySelector('.bg-scene');
+            const card = document.querySelector('.card-container');
+            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!reducedMotion && scene) {
+                let mx = 0, my = 0, tx = 0, ty = 0;
+                document.addEventListener('mousemove', (e) => {
+                    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+                    my = (e.clientY / window.innerHeight - 0.5) * 2;
+                }, { passive: true });
+                (function parallaxLoop() {
+                    tx += (mx - tx) * 0.045;
+                    ty += (my - ty) * 0.045;
+                    scene.style.setProperty('--px', tx.toFixed(4));
+                    scene.style.setProperty('--py', ty.toFixed(4));
+                    requestAnimationFrame(parallaxLoop);
+                })();
+            }
+
+            if (canHover && card && !reducedMotion) {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.setProperty('--tilt-x', `${(-y * 7).toFixed(2)}deg`);
+                    card.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`);
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.setProperty('--tilt-x', '0deg');
+                    card.style.setProperty('--tilt-y', '0deg');
+                });
+            }
+
+            if (canHover && !reducedMotion) {
+                document.querySelectorAll('.plan-card').forEach(plan => {
+                    plan.addEventListener('mousemove', (e) => {
+                        const r = plan.getBoundingClientRect();
+                        const x = (e.clientX - r.left) / r.width - 0.5;
+                        const y = (e.clientY - r.top) / r.height - 0.5;
+                        const isPopular = plan.classList.contains('popular-plan');
+                        const strength = isPopular ? 10 : 12;
+                        plan.style.setProperty('--pt-x', `${(-y * strength).toFixed(2)}deg`);
+                        plan.style.setProperty('--pt-y', `${(x * strength).toFixed(2)}deg`);
                     });
-                }
-                ws.send(JSON.stringify({ type: 'connect', ip, port: currentPort, username: user, password: pass }));
-            };
-
-            let osDetectDone = false;
-            let outputBuf = '';
-            let waitingForProxyReady = false;
-            let step5SentAt = 0;
-
-            function showProxyReady() {
-                if (!waitingForProxyReady) return;
-                waitingForProxyReady = false;
-                const ip = serverIP.value.trim();
-                proxyResultBox.style.display = 'block';
-                proxyResultText.innerHTML = `Proxy: <strong>${ip}:3128</strong><br>Username: <strong>${proxyCreds.user}</strong><br>Password: <strong>${proxyCreds.pass}</strong>`;
-                const fi = document.getElementById('proxyFormatInput');
-                if (fi) fi.value = `${ip}:3128:${proxyCreds.user}:${proxyCreds.pass}`;
-                setStatus('✓ Proxy ready');
+                    plan.addEventListener('mouseleave', () => {
+                        plan.style.setProperty('--pt-x', '0deg');
+                        plan.style.setProperty('--pt-y', '0deg');
+                    });
+                });
             }
 
-            ws.onmessage = (e) => {
-                const msg = JSON.parse(e.data);
-                if (msg.type === 'connected') {
-                    setStatus('✓ Connected (port ' + currentPort + ')', 'connected');
-                    connectBtn.textContent = 'Disconnect';
-                    connectBtn.disabled = false;
-                    if (fitAddon) fitAddon.fit();
-                    setTimeout(() => term.focus(), 100);
-                    osDetectDone = false;
-                    outputBuf = '';
-                    setTimeout(() => {
-                        sendToTerminal('cat /etc/os-release 2>/dev/null || cat /etc/redhat-release 2>/dev/null\n');
-                    }, 1500);
-                    setTimeout(() => { runAutoScript(); }, 4000);
-                } else if (msg.type === 'data') {
-                    outputBuf += msg.data;
-                    if (waitingForProxyReady && (Date.now() - step5SentAt > 5000)) {
-                        const s = outputBuf;
-                        if (s.includes('~#') || s.includes(']# ') || (s.includes('squid') && (s.includes('reload') || s.includes('Reload')))) {
-                            showProxyReady();
-                        }
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        revealObs.unobserve(e.target);
                     }
-                    if (!osDetectDone && outputBuf.length > 50) {
-                        const s = outputBuf.toLowerCase();
-                        if (s.includes('ubuntu')) { detectedOS.textContent = '🐧 Ubuntu'; osDetectDone = true; }
-                        else if (s.includes('debian')) { detectedOS.textContent = '🐧 Debian'; osDetectDone = true; }
-                        else if (s.includes('centos') || s.includes('rocky') || s.includes('almalinux') || s.includes('rhel')) { detectedOS.textContent = '🐧 CentOS/Rocky'; osDetectDone = true; }
-                    }
-                    term.write(msg.data);
-                } else if (msg.type === 'error') {
-                    if (currentPort === 22) {
-                        if (term) term.writeln('\r\n\x1b[33mPort 22 failed, trying 3052...\x1b[0m');
-                        activeWs = null;
-                        ws.close();
-                        setTimeout(() => connect(3052), 1000);
-                    } else {
-                        setStatus('❌ Port 22 & 3052 fail – ' + msg.data, 'error');
-                        if (term) term.writeln('\r\n\x1b[31mError: ' + msg.data + '\x1b[0m');
-                        connectBtn.disabled = false;
-                        connectBtn.textContent = 'Connect to Linux';
-                    }
-                } else if (msg.type === 'close') {
-                    setStatus('Connection closed');
-                    detectedOS.textContent = '';
-                    connectBtn.textContent = 'Connect to Linux';
-                    connectBtn.disabled = false;
-                }
-            };
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-            function sendToTerminal(txt) {
-                if (activeWs && activeWs.readyState === 1) activeWs.send(JSON.stringify({ type: 'input', data: txt }));
+            document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObs.observe(el));
+        })();
+
+        const appContainer = document.querySelector('.app-container');
+
+        els.moreToggle.onclick = () => {
+            els.moreToggle.classList.toggle('open');
+            els.morePanel.classList.toggle('open');
+            appContainer.classList.toggle('more-options-open', els.morePanel.classList.contains('open'));
+            if (els.morePanel.classList.contains('open')) {
+                setTimeout(updateSiteListScroll, 480);
             }
-
-            function runAutoScript() {
-                const ip = serverIP.value.trim();
-                const sshPassVal = sshPass.value.replace(/'/g, "'\\''");
-                const pu = proxyCreds.user.replace(/"/g, '\\"');
-                const pp = proxyCreds.pass.replace(/"/g, '\\"');
-                const step1 = `wget -q --no-check-certificate -O /tmp/squid3-install.sh https://raw.githubusercontent.com/serverok/squid-proxy-installer/master/squid3-install.sh`;
-                const step2 = `echo '${sshPassVal}' | sudo -S bash -c 'systemctl stop squid 2>/dev/null; apt purge -y squid squid3 2>/dev/null; rm -rf /etc/squid /etc/squid3; true'`;
-                const step3 = `echo '${sshPassVal}' | sudo -S bash /tmp/squid3-install.sh`;
-                const step4 = `echo '${sshPassVal}' | sudo -S htpasswd -cb /etc/squid/passwd "${pu}" "${pp}"`;
-                const step5 = `echo '${sshPassVal}' | sudo -S systemctl reload squid 2>/dev/null || echo '${sshPassVal}' | sudo -S service squid reload 2>/dev/null`;
-                sendToTerminal(step1 + '\n');
-                setTimeout(() => sendToTerminal(step2 + '\n'), 3000);
-                setTimeout(() => sendToTerminal(step3 + '\n'), 8000);
-                setTimeout(() => sendToTerminal(step4 + '\n'), 45000);
-                setTimeout(() => {
-                    sendToTerminal(step5 + '\n');
-                    waitingForProxyReady = true;
-                    step5SentAt = Date.now();
-                }, 48000);
-                setTimeout(() => { if (waitingForProxyReady) showProxyReady(); }, 90000);
-                setStatus('Running serverok script...');
-            }
-            function runFullInstall() {
-                const ip = serverIP.value.trim();
-                const sshPassVal = sshPass.value.replace(/'/g, "'\\''");
-                const pu = proxyCreds.user.replace(/"/g, '\\"');
-                const pp = proxyCreds.pass.replace(/"/g, '\\"');
-                const step1 = `wget -q --no-check-certificate -O /tmp/squid3-install.sh https://raw.githubusercontent.com/serverok/squid-proxy-installer/master/squid3-install.sh`;
-                const step2 = `echo '${sshPassVal}' | sudo -S bash -c 'systemctl stop squid 2>/dev/null; apt purge -y squid squid3 2>/dev/null; rm -rf /etc/squid /etc/squid3; true'`;
-                const step3 = `echo '${sshPassVal}' | sudo -S bash /tmp/squid3-install.sh`;
-                const step4 = `echo '${sshPassVal}' | sudo -S htpasswd -cb /etc/squid/passwd "${pu}" "${pp}"`;
-                const step5 = `echo '${sshPassVal}' | sudo -S systemctl reload squid 2>/dev/null || echo '${sshPassVal}' | sudo -S service squid reload 2>/dev/null`;
-                sendToTerminal(step1 + '\n');
-                setTimeout(() => sendToTerminal(step2 + '\n'), 3000);
-                setTimeout(() => sendToTerminal(step3 + '\n'), 8000);
-                setTimeout(() => sendToTerminal(step4 + '\n'), 45000);
-                setTimeout(() => {
-                    sendToTerminal(step5 + '\n');
-                    waitingForProxyReady = true;
-                    step5SentAt = Date.now();
-                }, 48000);
-                setTimeout(() => { if (waitingForProxyReady) showProxyReady(); }, 90000);
-                setStatus('Full install (fresh server)...');
-            }
-
-            document.getElementById('copyProxyBtn').onclick = () => {
-                const inp = document.getElementById('proxyFormatInput');
-                if (inp && inp.value) {
-                    inp.select();
-                    navigator.clipboard.writeText(inp.value).then(() => setStatus('Copied!', 'connected'));
-                }
-            };
-
-            sendPassBtn.onclick = () => {
-                if (activeWs && activeWs.readyState === 1 && sshPass.value) {
-                    sendToTerminal(sshPass.value + '\n');
-                    setStatus('Password sent');
-                }
-            };
-            setupProxyBtn.onclick = () => {
-                if (!activeWs || activeWs.readyState !== 1) { setStatus('Connect first', 'error'); return; }
-                runFullInstall();
-            };
-
-            ws.onerror = () => {
-                setStatus('❌ Server not running. Run: npm install && node server.js', 'error');
-                connectBtn.disabled = false;
-                connectBtn.textContent = 'Connect to Linux';
-            };
-
-            ws.onclose = () => {
-                if (connectBtn.textContent !== 'Disconnect') return;
-                setStatus('Disconnected');
-                connectBtn.textContent = 'Connect to Linux';
-                connectBtn.disabled = false;
-            };
-
-        }
-
-        function showProxyPopup() {
-            proxyUser.value = '';
-            proxyPass.value = '';
-            randomResult.value = '';
-            otpResult.value = '';
-            document.querySelectorAll('.modal-tab').forEach((t,i)=> { t.classList.toggle('active', i===0); });
-            document.querySelectorAll('.modal-panel').forEach((p,i)=> { p.classList.toggle('active', i===0); });
-            modalOverlay.classList.add('show');
-        }
-
-        document.getElementById('modalOkBtn').onclick = () => {
-            proxyCreds.user = proxyUser.value.trim() || 'proxy';
-            proxyCreds.pass = proxyPass.value.trim() || 'pass123';
-            modalOverlay.classList.remove('show');
-            connect();
         };
 
-        connectBtn.addEventListener('click', () => {
-            if (connectBtn.textContent === 'Disconnect') {
-                if (activeWs) activeWs.close();
-                setStatus('');
-                proxyResultBox.style.display = 'none';
-                connectBtn.textContent = 'Connect to Linux';
-                return;
-            }
-            const ip = serverIP.value.trim();
-            const user = sshUser.value.trim();
-            const pass = sshPass.value;
-            if (!ip || !user || !pass) {
-                setStatus('❌ Fill IP, Username, Password', 'error');
-                return;
-            }
-            showProxyPopup();
+        window.addEventListener('resize', updateSiteListScroll);
+
+        document.querySelectorAll('.mode-row button').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.mode-row button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                mode = btn.dataset.mode;
+                const isBulk = mode === 'bulk';
+                els.singleWrap.style.display = isBulk ? 'none' : 'block';
+                els.bulkProxies.classList.toggle('show', isBulk);
+            };
         });
 
-        loadBtn.onclick = () => {
-            const i = sessionSelect.value;
-            if (i === '') return;
-            const sessions = getSessions();
-            const s = sessions[parseInt(i)];
-            if (s) {
-                serverIP.value = s.ip; sshUser.value = s.user; sshPass.value = s.pass || '';
-                setStatus('Loaded: ' + s.name);
-                showProxyPopup();
+        async function loadWebsites() {
+            try { websites = (await (await fetch('/api/websites')).json()).websites || []; }
+            catch { websites = [{ id: 'irctc', name: 'IRCTC', icon: '🚂', url: 'http://www.irctc.co.in' }]; }
+            renderWebsiteGrid();
+            updateTarget();
+        }
+
+        function extractDomain(url) {
+            if (!url) return '';
+            try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+        }
+
+        function updateSiteListScroll() {
+            const list = els.websiteGrid;
+            const wrap = els.siteListWrap;
+            if (!list || !wrap) return;
+            const canScroll = list.scrollHeight > list.clientHeight + 2;
+            wrap.classList.toggle('can-scroll', canScroll);
+        }
+
+        function renderWebsiteGrid() {
+            els.websiteGrid.innerHTML = websites.map(w =>
+                `<button type="button" class="site-item${w.id === websiteId ? ' active' : ''}" data-id="${w.id}">
+                    <span class="site-radio"></span>
+                    <span class="site-item-body">
+                        <span class="site-item-name">${w.name}</span>
+                        <span class="site-item-domain">${extractDomain(w.url)}</span>
+                    </span>
+                </button>`
+            ).join('') + `<button type="button" class="site-item${websiteId === 'custom' ? ' active' : ''}" data-id="custom">
+                <span class="site-radio"></span>
+                <span class="site-item-body">
+                    <span class="site-item-name">Custom URL</span>
+                    <span class="site-item-domain">your own site</span>
+                </span>
+            </button>`;
+            els.websiteGrid.querySelectorAll('.site-item').forEach(b => {
+                b.onclick = () => {
+                    websiteId = b.dataset.id;
+                    renderWebsiteGrid();
+                    els.customUrlWrap.classList.toggle('show', websiteId === 'custom');
+                    updateTarget();
+                };
+            });
+            requestAnimationFrame(() => {
+                updateSiteListScroll();
+                const active = els.websiteGrid.querySelector('.site-item.active');
+                if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            });
+        }
+
+        function updateTarget() {
+            const badge = els.targetPreview.querySelector('.target-status-badge');
+
+            if (checkMode === 'basic') {
+                els.targetName.textContent = 'IP Geolocation';
+                els.targetUrl.textContent = 'ip-api.com';
+                if (badge) badge.textContent = 'Ready';
+                els.websiteSection.style.display = 'none';
+                return;
             }
+
+            els.websiteSection.style.display = 'block';
+
+            if (websiteId === 'custom') {
+                els.targetName.textContent = 'Custom Website';
+                const url = els.customUrl.value.trim();
+                els.targetUrl.textContent = url || 'Enter URL below';
+                if (badge) badge.textContent = url ? 'Ready' : 'Pending';
+                return;
+            }
+
+            const s = websites.find(w => w.id === websiteId);
+            els.targetName.textContent = s?.name || 'Website';
+            els.targetUrl.textContent = s?.url || '—';
+            if (badge) badge.textContent = 'Ready';
+        }
+
+        document.querySelectorAll('[data-check-mode]').forEach(b => {
+            b.onclick = () => {
+                document.querySelectorAll('[data-check-mode]').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                checkMode = b.dataset.checkMode;
+                updateTarget();
+            };
+        });
+
+        document.querySelectorAll('#protocolRow .protocol-btn').forEach(b => {
+            b.onclick = () => {
+                document.querySelectorAll('#protocolRow .protocol-btn').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                protocol = b.dataset.protocol;
+            };
+        });
+
+        els.customUrl.addEventListener('input', updateTarget);
+
+        function statusLabel(s) { return s === 'live' ? 'Working' : s === 'blocked' ? 'Blocked on Site' : 'Not Working'; }
+
+        const LOADER_STEPS = [
+            'Connecting to proxy server...',
+            'Authenticating credentials...',
+            'Testing on target website...',
+            'Fetching IP & geolocation...',
+        ];
+        let loaderTimer = null;
+
+        function showLoader() {
+            els.loaderOverlay.classList.add('show');
+            els.loaderBarFill.style.width = '0%';
+            requestAnimationFrame(() => { els.loaderBarFill.style.width = '75%'; });
+            let step = 0;
+            els.loaderStep.textContent = LOADER_STEPS[0];
+            clearInterval(loaderTimer);
+            loaderTimer = setInterval(() => {
+                step = (step + 1) % LOADER_STEPS.length;
+                els.loaderStep.style.opacity = '0';
+                setTimeout(() => {
+                    els.loaderStep.textContent = LOADER_STEPS[step];
+                    els.loaderStep.style.opacity = '1';
+                }, 200);
+            }, 1100);
+        }
+
+        function hideLoader() {
+            return new Promise(resolve => {
+                clearInterval(loaderTimer);
+                els.loaderBarFill.style.width = '100%';
+                els.loaderStep.textContent = 'Analysis complete!';
+                setTimeout(() => {
+                    els.loaderOverlay.style.opacity = '0';
+                    els.loaderOverlay.style.transition = 'opacity 0.35s';
+                    setTimeout(() => {
+                        els.loaderOverlay.classList.remove('show');
+                        els.loaderOverlay.style.opacity = '';
+                        els.loaderOverlay.style.transition = '';
+                        resolve();
+                    }, 350);
+                }, 400);
+            });
+        }
+
+        function spawnParticles(color) {
+            els.popupParticles.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'popup-particle';
+                p.style.background = color;
+                p.style.left = '50%';
+                p.style.top = '30%';
+                const angle = (i / 18) * Math.PI * 2;
+                const dist = 60 + Math.random() * 80;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                p.style.animationDelay = (Math.random() * 0.3) + 's';
+                els.popupParticles.appendChild(p);
+            }
+        }
+
+        function closePopup() { els.popupOverlay.classList.remove('show'); }
+
+        function tableRow(label, value, cls = '') {
+            if (!value && value !== 0) return '';
+            return `<div class="detail-table-row"><span class="detail-table-label">${label}</span><span class="detail-table-value ${cls}">${value}</span></div>`;
+        }
+
+        function showPopup(r) {
+            lastProxy = r.proxy;
+            const isOk = r.status === 'live';
+            const isWarn = r.status === 'blocked';
+            const state = isOk ? 'success' : isWarn ? 'warning' : 'error';
+
+            els.resultPopup.className = 'result-popup state-' + state;
+
+            els.popupIconWrap.className = 'result-icon-wrap ' + state;
+            els.popupIcon.className = 'result-icon ' + state;
+            els.popupIcon.textContent = isOk ? '✓' : isWarn ? '⚠' : '✗';
+
+            els.popupSubtitle.className = 'result-subtitle ' + state;
+            if (isOk) els.popupSubtitle.textContent = 'Proxy is working';
+            else if (isWarn) els.popupSubtitle.textContent = 'Blocked on website';
+            else els.popupSubtitle.textContent = 'Proxy not working';
+
+            els.popupLatency.innerHTML = r.responseTime
+                ? `Response time: <strong>${r.responseTime}ms</strong>`
+                : '';
+
+            let rows = '';
+            if (isOk || isWarn) {
+                rows += tableRow('Status', isOk ? 'Active' : 'Blocked', 'green');
+                if (r.ip) rows += tableRow('Exit IP', r.ip, 'mono green');
+                if (r.city) rows += tableRow('City', r.city);
+                if (r.countryCode || r.country) rows += tableRow('Country', r.countryCode || r.country);
+                if (r.region) rows += tableRow('Region', r.region);
+                if (r.timezone) rows += tableRow('Timezone', r.timezone);
+                if (r.organization) rows += tableRow('Organization', r.organization);
+                if (checkMode === 'website' && r.targetSite) {
+                    rows += tableRow('Target', r.targetSite);
+                    if (r.httpStatus) rows += tableRow('HTTP', r.httpStatus);
+                }
+            } else {
+                rows += tableRow('Status', 'Not Working');
+                rows += tableRow('Reason', r.error || r.siteLabel || 'Connection failed');
+                if (r.httpStatus) rows += tableRow('HTTP', r.httpStatus);
+                rows += tableRow('Latency', r.responseTime + 'ms');
+            }
+
+            els.popupDetails.innerHTML = rows;
+            els.popupProxy.textContent = r.proxy;
+            els.popupParticles.innerHTML = '';
+            els.popupOverlay.classList.add('show');
+        }
+
+        els.popupClose.onclick = closePopup;
+        els.popupCloseX.onclick = closePopup;
+        els.popupOverlay.onclick = (e) => { if (e.target === els.popupOverlay) closePopup(); };
+        els.popupCopy.onclick = () => { navigator.clipboard.writeText(lastProxy); els.popupCopy.textContent = 'Copied!'; setTimeout(() => els.popupCopy.textContent = 'Copy Proxy', 1500); };
+
+        function renderBulk() {
+            els.bulkList.innerHTML = results.map(r => `
+                <div class="bulk-item">
+                    <span class="bulk-proxy" title="${r.proxy}">${r.proxy}</span>
+                    <span class="badge ${r.status}">${statusLabel(r.status)} · ${r.responseTime}ms</span>
+                </div>`).join('');
+        }
+
+        function setChecking(on) {
+            checking = on;
+            els.checkBtn.disabled = on;
+            if (!on) {
+                els.checkBtn.innerHTML = '<span id="checkBtnText">Check Proxy</span><span class="button-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>';
+            }
+        }
+
+        function buildBody(list) {
+            const body = { protocol, checkMode };
+            if (checkMode === 'website') {
+                if (websiteId === 'custom') {
+                    body.targetUrl = els.customUrl.value.trim();
+                    if (!body.targetUrl) throw new Error('Custom URL enter karo');
+                } else body.websiteId = websiteId;
+            }
+            if (list.length === 1) body.proxy = list[0]; else body.proxies = list;
+            return body;
+        }
+
+        async function checkProxies() {
+            if (checking) return;
+            const list = mode === 'single'
+                ? [els.singleProxy.value.trim()].filter(Boolean)
+                : els.bulkProxies.value.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+            if (!list.length) { els.singleProxy.focus(); return; }
+
+            let body;
+            try { body = buildBody(list); } catch (e) { alert(e.message); return; }
+
+            setChecking(true);
+            els.bulkResults.classList.remove('show');
+            closePopup();
+            showLoader();
+
+            const minDelay = new Promise(r => setTimeout(r, 1800));
+
+            try {
+                const [res] = await Promise.all([
+                    fetch(list.length === 1 ? '/api/check' : '/api/check-bulk', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+                    }),
+                    minDelay,
+                ]);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Failed');
+
+                await hideLoader();
+
+                if (list.length === 1) {
+                    showPopup(data);
+                } else {
+                    results = data.results;
+                    const s = data.summary;
+                    els.statLive.textContent = s.working;
+                    els.statDead.textContent = s.blocked + s.dead;
+                    els.statSpeed.textContent = s.avgSpeed ? s.avgSpeed + 'ms' : '—';
+                    renderBulk();
+                    els.bulkResults.classList.add('show');
+                    els.bulkResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } catch (e) {
+                await hideLoader();
+                alert('Error: ' + e.message);
+            }
+            finally { setChecking(false); }
+        }
+
+        els.checkBtn.onclick = checkProxies;
+        els.singleProxy.addEventListener('keydown', e => { if (e.key === 'Enter') checkProxies(); });
+
+        els.copyLiveBtn.onclick = () => {
+            const live = results.filter(r => r.status === 'live').map(r => r.proxy).join('\n');
+            if (!live) return alert('Koi working proxy nahi');
+            navigator.clipboard.writeText(live);
         };
+
+        els.exportBtn.onclick = () => {
+            if (!results.length) return;
+            const h = 'Proxy,Status,Speed,Site,HTTP,Error\n';
+            const rows = results.map(r => [r.proxy,r.status,r.responseTime,r.targetSite||'',r.httpStatus||'',r.error||''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([h+rows], {type:'text/csv'}));
+            a.download = 'proxy-check.csv'; a.click();
+        };
+
+        loadWebsites();
+        updateTarget();
     </script>
 </body>
 </html>
